@@ -15,6 +15,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="{{ '/assets/css/music-player.css' | relative_url }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +45,6 @@
           #ffd447 84%,
           #ff6b3d 100%
         );
-        --scroll-progress: 0;
         
         /* Typography */
         --mono-font: 'JetBrains Mono', monospace;
@@ -133,6 +133,7 @@
 
       /* --- Scroll-linked spectral progress --- */
       .scroll-spectral {
+        --scroll-progress: 0;
         position: fixed;
         top: 0;
         left: 0;
@@ -261,14 +262,15 @@
         width: 100%;
         height: 100%;
         margin: 0;
+        pointer-events: none;
       }
       .brand-avatar-btn:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 4px;
       }
       @media (hover: hover) and (pointer: fine) {
-        .brand-avatar-btn:hover,
-        .brand-avatar-btn:focus-visible {
+        .brand-avatar-btn:hover .brand-avatar,
+        .brand-avatar-btn:focus-visible .brand-avatar {
           transform: translateY(-3px) scale(1.18);
         }
         .brand-avatar-btn:hover .brand-avatar,
@@ -290,6 +292,7 @@
       .brand-avatar-btn.is-suppress-hover:hover .brand-avatar,
       .brand-avatar-btn.is-lifted .brand-avatar,
       .brand-avatar-btn.is-lifted:hover .brand-avatar {
+        transform: none;
         box-shadow: 0 0 0 1px var(--border-med);
       }
       .brand-avatar-btn.is-lifted .brand-avatar {
@@ -357,6 +360,7 @@
       .nav-item.active::before { transform: scale(1.5); background: #9898a0; }
       .nav-item:focus-visible::before { transform: scale(1.7); background: #82828c; }
       .nav-item__label {
+        pointer-events: none;
         position: absolute;
         left: 32px;
         display: flex;
@@ -927,7 +931,7 @@
         outline-offset: -2px;
       }
       .pub-filter-btn.is-active { color: var(--fg); }
-      .pub-filter-letter { display: inline-block; white-space: pre; }
+      .pub-filter-letter { display: inline-block; white-space: pre; pointer-events: none; }
 
       .pub-groups {
         position: relative;
@@ -1014,7 +1018,6 @@
         border-color: rgba(0, 68, 204, 0.35);
         background-color: #fafcff;
         box-shadow: 0 4px 16px rgba(0, 68, 204, 0.06);
-        transform: translateY(-1px);
       }
 
       /* High-visibility flagship entries */
@@ -1129,8 +1132,10 @@
       .toggle-icon {
         width: 20px; height: 20px; flex-shrink: 0; position: relative; top: 4px;
         display: flex; align-items: center; justify-content: center;
+        border: 0; background: transparent; cursor: pointer;
         z-index: 1;
       }
+      .toggle-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
       .toggle-icon::after {
         content: '+'; font-family: var(--mono-font); font-size: 1.2rem; color: #999;
         transition: color 0.35s ease, transform 0.35s ease;
@@ -1185,8 +1190,7 @@
         display: flex;
         flex-direction: column;
         container-type: inline-size;
-        transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-        transition: transform 500ms ease, border-color 500ms ease;
+        transition: border-color 500ms ease;
       }
       .band-card {
         color: #e7e5e9;
@@ -1204,7 +1208,7 @@
       }
       .band-tag { font: 400 .65rem/1.4 var(--mono-font); color: #aaa5af; letter-spacing: .04em; }
       .band-identity { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: .35rem 0 .7rem; }
-      .band-visual { position: relative; width: 100%; aspect-ratio: 2.6 / 1; overflow: hidden; margin-bottom: .65rem; }
+      .band-visual { position: relative; width: 100%; aspect-ratio: 2.6 / 1; overflow: hidden; margin-bottom: .65rem; pointer-events: none; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform 500ms ease; }
       .band-vj {
         position: absolute;
         inset: 0;
@@ -1247,11 +1251,20 @@
         min-width: 0;
         color: inherit;
         text-decoration: none;
+        background: transparent;
+      }
+      /* Keep the button's hit area still while its visual surface tilts. */
+      .release-surface {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        pointer-events: none;
         border-radius: 8px;
         background: #fff;
-        box-shadow: 0 2px 8px #24283c0c, 0 6px 18px #24283c08;
-        transform: perspective(700px) rotateX(0deg) rotateY(0deg);
-        transition: transform 550ms cubic-bezier(.2,.7,.2,1), box-shadow 500ms ease;
+        box-shadow: 0 0 0 1px #20262d0a, 0 3px 10px #20262d08;
+        transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+        transition: transform 650ms cubic-bezier(.22,1,.36,1), box-shadow 650ms ease;
       }
       .release-art {
         position: relative;
@@ -1270,41 +1283,37 @@
         opacity: 0;
         transition: opacity 500ms ease;
       }
-      /* Saturated diffraction bands tint the artwork instead of bleaching it. */
+      /* A broad silver reflection preserves the cover's own palette. */
       .release-art::before {
         z-index: 1;
-        background: repeating-linear-gradient(115deg,
-          #ff3894 0%, #b13cff 9%, #386bff 18%, #00d9ea 27%,
-          #34ed91 36%, #f4ed52 45%, #ff9143 54%, #ff3894 63%);
-        background-size: 190% 190%;
-        background-position: var(--foil-x, 50%) var(--foil-y, 50%);
-        mix-blend-mode: color;
+        background: linear-gradient(120deg,
+          transparent 25%, #73818c0a 36%, #e4edf522 45%,
+          #ffffff52 50%, #e4edf51a 55%, transparent 68%);
+        background-size: 200% 200%;
+        background-position: var(--sheen-x, 50%) var(--sheen-y, 50%);
+        mix-blend-mode: soft-light;
       }
       .release-art::after {
         z-index: 2;
-        background-image:
-          linear-gradient(115deg, transparent 29%, #090d352b 37%, #fff0 43%, #ffffffad 46%, #fff0 49%, #0a102e38 55%, transparent 64%),
-          repeating-linear-gradient(115deg, #fff0 0 2px, #ffffff32 2.5px 3px, #071a3a24 3.5px 4px),
-          radial-gradient(ellipse at var(--glare-x, 50%) var(--glare-y, 35%), #ffffff30, transparent 50%);
-        background-size: 220% 220%, 100% 100%, 100% 100%;
-        background-position: var(--foil-x, 50%) var(--foil-y, 50%), center, center;
-        mix-blend-mode: soft-light;
+        border-radius: inherit;
+        background: radial-gradient(ellipse at var(--glare-x, 50%) var(--glare-y, 35%), #eaf1f718, transparent 65%);
+        box-shadow: inset 0 1px 0 #ffffff70, inset 1px 0 0 #ffffff20, inset 0 -1px 0 #17212b18;
       }
       .release-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .release-title { display: block; padding: .75rem .7rem .8rem; font: 400 clamp(.72rem, 3.3cqi, .9rem)/1.4 var(--mono-font); letter-spacing: -.035em; }
-      .solo-release:focus-visible {
-        transform: perspective(700px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-        box-shadow: 0 10px 24px #24283c1c;
+      .solo-release:focus-visible .release-surface {
+        transform: perspective(900px) translateY(-2px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        box-shadow: 0 0 0 1px #71808f26, 0 8px 20px #20262d12;
       }
-      .solo-release:focus-visible .release-art::before { opacity: .82; }
-      .solo-release:focus-visible .release-art::after { opacity: .75; }
+      .solo-release:focus-visible .release-art::before { opacity: .65; }
+      .solo-release:focus-visible .release-art::after { opacity: .6; }
       @media (hover: hover) and (pointer: fine) {
-        .solo-release:hover {
-          transform: perspective(700px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-          box-shadow: 0 10px 24px #24283c1c;
+        .solo-release:hover .release-surface {
+          transform: perspective(900px) translateY(-2px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+          box-shadow: 0 0 0 1px #71808f26, 0 8px 20px #20262d12;
         }
-        .solo-release:hover .release-art::before { opacity: .82; }
-        .solo-release:hover .release-art::after { opacity: .75; }
+        .solo-release:hover .release-art::before { opacity: .65; }
+        .solo-release:hover .release-art::after { opacity: .6; }
       }
       @media (max-width: 1150px) and (min-width: 901px), (max-width: 650px) {
         .life-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
@@ -1313,7 +1322,7 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .music-card, .music-card *, .release-art::before, .release-art::after { transition: none !important; animation: none !important; }
-        .music-card, .music-card .solo-release { transform: none !important; }
+        .music-card, .music-card .solo-release, .release-surface, .band-visual { transform: none !important; }
       }
 
       /* --- Portrait album --- */
@@ -1658,6 +1667,8 @@
         }
         .brand-avatar-btn:hover,
         .brand-avatar-btn:focus-visible,
+        .brand-avatar-btn:hover .brand-avatar,
+        .brand-avatar-btn:focus-visible .brand-avatar,
         .brand-avatar-slot > .brand-avatar:hover {
           transform: none;
         }
@@ -1755,6 +1766,7 @@
       .research-feature { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--border-med); }
       .research-feature:first-of-type { padding-top: 0; }
       .research-figure { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 1rem; background: #fff; border: 1px solid var(--border-light); }
+      .research-figure picture { display: block; width: 100%; min-width: 0; }
       .research-figure img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
       .research-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.65rem; font: 500 0.875rem/1.5 var(--reading-font); color: var(--accent); }
       .research-meta span + span { color: #555; }
@@ -1916,7 +1928,10 @@
           {% for pub in selected %}
           <article class="research-feature">
             <a class="research-figure" href="{{ pub.pdf_url }}" target="_blank" rel="noopener" aria-label="Read {{ pub.title | strip_html | escape }}">
+              <picture>
+                {% if pub.feature_image_webp %}<source srcset="{{ pub.feature_image_webp | relative_url }}" type="image/webp">{% endif %}
               <img src="{{ pub.feature_image | relative_url }}" alt="{{ pub.feature_alt | escape }}" width="{{ pub.feature_width }}" height="{{ pub.feature_height }}" loading="lazy" decoding="async">
+              </picture>
             </a>
             <div class="research-copy">
               <div class="research-meta"><span>{{ pub.feature_topic }}</span><span>{{ pub.venue }}</span></div>
@@ -2067,9 +2082,9 @@
                       <div class="pub-authors">{{ pub.authors }}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
-                    <div class="toggle-icon"></div>
+                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
                   </div>
-                  <div class="pub-details">
+                  <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
                       <p><b>Summary:</b> {{ pub.abstract }}</p>
@@ -2106,9 +2121,9 @@
                       <div class="pub-authors">{{ pub.authors }}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
-                    <div class="toggle-icon"></div>
+                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
                   </div>
-                  <div class="pub-details">
+                  <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
                       <p><b>Summary:</b> {{ pub.abstract }}</p>
@@ -2145,9 +2160,9 @@
                       <div class="pub-authors">{{ pub.authors }}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
-                    <div class="toggle-icon"></div>
+                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
                   </div>
-                  <div class="pub-details">
+                  <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
                       <p><b>Summary:</b> {{ pub.abstract }}</p>
@@ -2305,12 +2320,19 @@
               <h3 class="solo-heading" id="solo-title">Solo Albums</h3>
               <div class="solo-list">
                 {% for project in home.life.projects %}
-                <a class="solo-release" href="{{ project.url }}" target="_blank" rel="noopener noreferrer" aria-label="Listen to {{ project.label }} (opens in a new tab)">
+                <div class="solo-release-item">
+                <button type="button" class="solo-release" data-music-album="{{ project.folder }}" aria-controls="music-player" aria-expanded="false" aria-label="Play {{ project.label }}">
+                  <span class="release-surface">
                   <span class="release-art">
                     <img src="{{ project.cover }}" alt="{{ project.label }} album cover" loading="lazy">
                   </span>
                   <span class="release-title">{{ project.label }}</span>
-                </a>
+                  </span>
+                </button>
+                {% if project.url and project.url != '' %}
+                <a class="release-link" href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.label | escape }} — Released on NetEase (opens in a new tab)">Released on NetEase ↗</a>
+                {% endif %}
+                </div>
                 {% endfor %}
               </div>
             </article>
@@ -2323,6 +2345,9 @@
         </footer>
       </main>
     </div>
+
+    {% include music-player.html %}
+    <script src="{{ '/assets/js/music-player.js' | relative_url }}" defer></script>
 
     {% if site.data.home.album and site.data.home.album.size > 0 %}
     <div class="album" id="photoAlbum" hidden>
@@ -2371,6 +2396,8 @@
         document.querySelectorAll('.pub-card.active').forEach(c => {
           if(c !== card) {
             c.classList.remove('active');
+            c.querySelector('.toggle-icon').setAttribute('aria-expanded', 'false');
+            c.querySelector('.pub-details').inert = true;
             c.querySelector('.pub-details').style.maxHeight = null;
           }
         });
@@ -2380,8 +2407,22 @@
           details.style.maxHeight = null;
         } else {
           card.classList.add('active');
-          details.style.maxHeight = details.scrollHeight + "px";
+          details.style.maxHeight = (details.scrollHeight + 2) + "px";
         }
+        header.querySelector('.toggle-icon').setAttribute('aria-expanded', String(!isActive));
+        details.inert = isActive;
+      }
+
+      // An open abstract must fit after font loading or a viewport-width change.
+      if (typeof ResizeObserver !== 'undefined') {
+        const abstractObserver = new ResizeObserver(entries => {
+          entries.forEach(({ target }) => {
+            if (target.closest('.pub-card').classList.contains('active')) {
+              target.parentElement.style.maxHeight = (target.getBoundingClientRect().height + 2) + 'px';
+            }
+          });
+        });
+        document.querySelectorAll('.pub-inner').forEach(inner => abstractObserver.observe(inner));
       }
 
       (function initPubFilter() {
@@ -2428,8 +2469,9 @@
         function closeExpandedPubs() {
           groupsRoot.querySelectorAll('.pub-card.active').forEach(function (card) {
             card.classList.remove('active');
+            card.querySelector('.toggle-icon').setAttribute('aria-expanded', 'false');
             var d = card.querySelector('.pub-details');
-            if (d) d.style.maxHeight = null;
+            if (d) { d.style.maxHeight = null; d.inert = true; }
           });
         }
 
@@ -2438,18 +2480,21 @@
             var on = b === btnEl;
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.tabIndex = on ? 0 : -1;
           });
           groupsRoot.dataset.pubFilter = filter;
           groupsRoot.querySelectorAll('.pub-group').forEach(function (g) {
             var cat = g.getAttribute('data-pub-cat');
             var show = filter === 'all' || cat === filter;
             g.classList.toggle('pub-group--hide', !show);
+            g.inert = !show;
           });
           closeExpandedPubs();
           syncGlider(btnEl);
         }
 
         wrap.querySelectorAll('.pub-filter-btn').forEach(function (btn) {
+          btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
           const label = btn.textContent.trim();
           btn.setAttribute('aria-label', label);
           btn.replaceChildren(...Array.from(label, character => {
@@ -2466,6 +2511,19 @@
           btn.addEventListener('click', function () {
             animateLetters(btn, true);
             setFilter(btn.getAttribute('data-pub-filter'), btn);
+          });
+          btn.addEventListener('keydown', function (event) {
+            const buttons = Array.from(wrap.querySelectorAll('.pub-filter-btn'));
+            let next = buttons.indexOf(btn);
+            if (event.key === 'ArrowRight') next = (next + 1) % buttons.length;
+            else if (event.key === 'ArrowLeft') next = (next - 1 + buttons.length) % buttons.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = buttons.length - 1;
+            else return;
+            event.preventDefault();
+            buttons[next].focus({ preventScroll: true });
+            buttons[next].click();
+            buttons[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
           });
         });
 
@@ -2855,8 +2913,8 @@
       })();
 
       // Scroll Spy + spectral progress (rAF-throttled; section tops cached)
-      const sections = Array.prototype.slice.call(document.querySelectorAll('section'));
       const navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+      const sections = navItems.map(item => document.getElementById(item.hash.slice(1))).filter(Boolean);
       const rootEl = document.documentElement;
       const spectralBar = document.getElementById('scrollSpectral');
       const sidebar = document.querySelector('.sidebar');
@@ -2868,6 +2926,9 @@
       let scrollIdleTimer = 0;
       let lastNavId = '';
       let lastProgressRounded = -1;
+      let lastProgress = -1;
+      let sectionTopsDirty = true;
+      let lastPortraitScale = -1;
 
       function measurePortrait() {
         portraitRange = portraitSlot && portraitSlot.querySelector('.brand-avatar')
@@ -2884,6 +2945,8 @@
         // Only the sidebar's own scroll position controls the portrait.
         const remaining = Math.max(0, portraitRange - sidebar.scrollTop);
         const scale = portraitRange ? remaining / portraitRange : 0;
+        if (scale === lastPortraitScale) return;
+        lastPortraitScale = scale;
         sidebar.style.setProperty('--portrait-space', portraitRange + 'px');
         sidebar.style.setProperty('--portrait-size', (112 * scale) + 'px');
         sidebar.style.setProperty('--portrait-opacity', String(scale));
@@ -2894,14 +2957,17 @@
         sectionTops = sections.map(function (section) {
           return {
             id: section.getAttribute('id'),
-            top: section.offsetTop
+            top: section.getBoundingClientRect().top + window.scrollY
           };
         });
       }
 
       function updateScrollUi() {
         scrollRaf = 0;
+        if (sectionTopsDirty) { cacheSectionTops(); sectionTopsDirty = false; }
         const scrollPos = window.pageYOffset || rootEl.scrollTop || 0;
+        const max = rootEl.scrollHeight - rootEl.clientHeight;
+        const p = max <= 0 ? 0 : Math.min(100, Math.max(0, (scrollPos / max) * 100));
         let current = '';
         for (var i = 0; i < sectionTops.length; i++) {
           if (scrollPos >= sectionTops[i].top - 200) current = sectionTops[i].id;
@@ -2910,7 +2976,7 @@
           lastNavId = current;
           for (var n = 0; n < navItems.length; n++) {
             var item = navItems[n];
-            var on = current && item.getAttribute('href').indexOf(current) !== -1;
+            var on = item.hash === '#' + current;
             item.classList.toggle('active', on);
             if (on) {
               item.setAttribute('aria-current', 'location');
@@ -2921,9 +2987,11 @@
         }
         updateSidebarPortrait();
 
-        var max = rootEl.scrollHeight - rootEl.clientHeight;
-        var p = max <= 0 ? 0 : Math.min(100, Math.max(0, (rootEl.scrollTop / max) * 100));
-        rootEl.style.setProperty('--scroll-progress', String(p));
+        // Keep a frequently changing inherited property off the whole document.
+        if (spectralBar && p !== lastProgress) {
+          spectralBar.style.setProperty('--scroll-progress', String(p));
+          lastProgress = p;
+        }
         var rounded = Math.round(p);
         if (spectralBar && rounded !== lastProgressRounded) {
           lastProgressRounded = rounded;
@@ -2943,8 +3011,22 @@
       function onResize() {
         if (desktopSidebar.matches && sidebar) rootEl.style.setProperty('--chapter-divider', (sidebar.getBoundingClientRect().right - 1) + 'px');
         measurePortrait();
-        cacheSectionTops();
-        updateScrollUi();
+        lastPortraitScale = -1;
+        scheduleSectionMeasure();
+      }
+
+      function scheduleSectionMeasure() {
+        sectionTopsDirty = true;
+        if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateScrollUi);
+      }
+
+      // Filters, disclosures and clipped lists change chapter positions without a window resize.
+      if (typeof ResizeObserver !== 'undefined') {
+        const sectionObserver = new ResizeObserver(scheduleSectionMeasure);
+        sections.forEach(section => sectionObserver.observe(section));
+        sectionObserver.observe(document.querySelector('main'));
+      } else {
+        document.querySelector('main').addEventListener('transitionend', scheduleSectionMeasure);
       }
 
       onResize();
@@ -3334,7 +3416,7 @@
         show(0, false);
       })();
 
-      // Pointer-lit foil and small perspective response; touch and reduced-motion stay static.
+      // Soft silver reflection and small perspective response; touch and reduced-motion stay static.
       (function () {
         var motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
         document.querySelectorAll('.band-card, .solo-release').forEach(function (card) {
@@ -3353,12 +3435,12 @@
               var rect = card.getBoundingClientRect();
               var x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
               var y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-              var tilt = release ? 9 : 2;
+              var tilt = release ? 4 : 2;
               card.style.setProperty('--tilt-x', ((.5 - y) * tilt).toFixed(2) + 'deg');
               card.style.setProperty('--tilt-y', ((x - .5) * tilt).toFixed(2) + 'deg');
               if (release) {
-                card.style.setProperty('--foil-x', ((1 - x) * 100).toFixed(1) + '%');
-                card.style.setProperty('--foil-y', ((1 - y) * 100).toFixed(1) + '%');
+                card.style.setProperty('--sheen-x', (35 + (1 - x) * 30).toFixed(1) + '%');
+                card.style.setProperty('--sheen-y', (40 + (1 - y) * 20).toFixed(1) + '%');
                 card.style.setProperty('--glare-x', (x * 100).toFixed(1) + '%');
                 card.style.setProperty('--glare-y', (y * 100).toFixed(1) + '%');
               }

@@ -1,0 +1,46 @@
+{% assign music_files = site.static_files | sort: 'path' %}
+<script type="application/json" id="music-library">
+{"albums": {{ site.data.home.life.projects | jsonify }}, "files": [
+{% assign music_first = true %}
+{% for file in music_files %}{% assign music_prefix = file.path | slice: 0, 7 %}{% assign ext = file.extname | downcase %}{% if music_prefix == '/music/' %}{% if ext == '.mp3' or ext == '.m4a' or ext == '.ogg' or ext == '.wav' or ext == '.flac' or ext == '.jpg' or ext == '.png' or ext == '.webp' %}{% unless music_first %},{% endunless %}{"path":{{ file.path | jsonify }},"url":{{ file.path | relative_url | jsonify }}}{% assign music_first = false %}{% endif %}{% endif %}{% endfor %}
+], "base": {{ '/' | relative_url | jsonify }}}
+</script>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="mp-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="mp-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="mp-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Z" fill="currentColor" stroke="none"/><path d="M18 5v14"/></symbol>
+  <symbol id="mp-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<div class="mp" id="music-player" data-mode="closed" hidden>
+  <div class="mp-scrim" aria-hidden="true"></div>
+  <section class="mp-panel" role="dialog" aria-label="Music player" tabindex="-1">
+    <div class="mp-body">
+      <div class="mp-art-column">
+        <button class="mp-art" type="button" aria-label="Expand music player">
+          <img class="mp-cover" alt="" draggable="false">
+        </button>
+      </div>
+      <div class="mp-main">
+        <div class="mp-meta" aria-live="polite" aria-atomic="true">
+          <span class="mp-album-name"></span>
+          <h2 class="mp-title"></h2>
+        </div>
+        <div class="mp-timeline">
+          <input class="mp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek in track" disabled>
+          <span class="mp-seek-hint" aria-hidden="true"></span>
+          <div class="mp-times" aria-hidden="true"><span class="mp-elapsed">0:00</span><span class="mp-duration">—:——</span></div>
+        </div>
+        <div class="mp-transport">
+          <button class="mp-icon mp-prev" type="button" aria-label="Previous track" title="Previous track"><svg style="transform:rotate(180deg)"><use href="#mp-next"/></svg></button>
+          <button class="mp-play" type="button" aria-label="Play" title="Play"><svg><use href="#mp-play"/></svg></button>
+          <button class="mp-icon mp-next" type="button" aria-label="Next track" title="Next track"><svg><use href="#mp-next"/></svg></button>
+          <button class="mp-icon mp-dismiss" type="button" aria-label="Minimize player" title="Minimize · keep listening"><svg><use href="#mp-close"/></svg></button>
+        </div>
+        <div class="mp-queue" aria-label="Album tracks"></div>
+      </div>
+    </div>
+    <p class="mp-status" role="status"></p>
+    <div class="mp-mini-progress" aria-hidden="true"></div>
+  </section>
+  <audio class="mp-audio" preload="none"></audio>
+</div>

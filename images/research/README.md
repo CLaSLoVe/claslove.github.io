@@ -7,3 +7,8 @@ Figures are displayed unchanged with links to their associated papers.
 - `mmea.png`: https://raw.githubusercontent.com/CLaSLoVe/MMEA/main/mmea.png
 
 Feature order, image descriptions, and dimensions are defined on the corresponding publication records in `_data/home.yml`.
+
+Matching `.webp` files are lossless copies at the original dimensions. The page
+prefers these smaller assets through `<picture>`, with the original PNGs as a
+fallback. After replacing a PNG, regenerate its WebP and verify decoded RGBA
+pixels match before updating the site.

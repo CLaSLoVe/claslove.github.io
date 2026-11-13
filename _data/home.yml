@@ -106,6 +106,7 @@ publications:
   - title: "Magnitude-Modulated Equivariant Adapter for Parameter-Efficient Fine-Tuning of Equivariant Graph Neural Networks"
     feature_order: 2
     feature_image: "images/research/mmea.png"
+    feature_image_webp: "images/research/mmea.webp"
     feature_topic: "AI for Science"
     feature_alt: "MMEA scalar gating adapter preserving equivariance during fine-tuning"
     feature_width: 964
@@ -122,6 +123,7 @@ publications:
   - title: "Efficient Equivariant High-Order Crystal Tensor Prediction via Cartesian Local-Environment Many-Body Coupling"
     feature_order: 1
     feature_image: "images/research/ceitnet.png"
+    feature_image_webp: "images/research/ceitnet.webp"
     feature_topic: "AI for Science"
     feature_alt: "CEITNet architecture from crystal structures to equivariant tensor predictions"
     feature_width: 1773
@@ -213,6 +215,7 @@ publications:
   - title: "olBlend: Language-Guided Molecular Blend Retrieval with Mixture Odor Prediction"
     feature_order: 3
     feature_image: "images/research/olblend.png"
+    feature_image_webp: "images/research/olblend.webp"
     feature_topic: "Digital Olfaction"
     feature_alt: "Language-guided odor mixture retrieval and prediction framework"
     feature_width: 3055
@@ -349,11 +352,23 @@ life:
     link_label: "Visit band site →"
   projects:
     - label: "City (Demo)"
+      folder: "city"
       url: "https://music.163.com/#/album?id=142705737"
       cover: "images/city.jpg"
+      tracks:
+        - title: "City"
+          url: "https://music.163.com/song/media/outer/url?id=1933813230"
+        - title: "Night"
+          url: "https://music.163.com/song/media/outer/url?id=1976826137"
     - label: "Tiny Loops"
+      folder: "tiny-loops"
       url: "https://music.163.com/#/album?id=157976839"
       cover: "images/tiny-loops.jpg"
+      tracks:
+        - title: "Sea"
+          url: "https://music.163.com/song/media/outer/url?id=2145873858"
+        - title: "Sunny Days"
+          url: "https://music.163.com/song/media/outer/url?id=2013714029"
 
 # First photo is the one that grows out of the sidebar portrait.
 album:
