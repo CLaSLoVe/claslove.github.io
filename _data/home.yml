@@ -358,8 +358,10 @@ life:
       tracks:
         - title: "City"
           url: "https://music.163.com/song/media/outer/url?id=1933813230"
+          energy: "assets/music-energy/city.json"
         - title: "Night"
           url: "https://music.163.com/song/media/outer/url?id=1976826137"
+          energy: "assets/music-energy/night.json"
     - label: "Tiny Loops"
       folder: "tiny-loops"
       url: "https://music.163.com/#/album?id=157976839"
@@ -367,8 +369,10 @@ life:
       tracks:
         - title: "Sea"
           url: "https://music.163.com/song/media/outer/url?id=2145873858"
+          energy: "assets/music-energy/sea.json"
         - title: "Sunny Days"
           url: "https://music.163.com/song/media/outer/url?id=2013714029"
+          energy: "assets/music-energy/sunny-days.json"
 
 # First photo is the one that grows out of the sidebar portrait.
 album:

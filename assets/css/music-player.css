@@ -18,7 +18,11 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
 .mp button:focus-visible, .mp input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .mp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .mp-scrim { position: absolute; inset: 0; z-index: 0; background: #1a1a1a24; }
+.mp-shell { position: relative; z-index: 2; width: max-content; max-width: 100%; transform-origin: center; }
 .mp-panel { position: relative; z-index: 2; width: 520px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--mp-paper); border: 1px solid var(--mp-line); border-radius: 22px; padding: 16px; transform-origin: center; }
+/* Outside the scrolling panel so its soft light is not clipped in either mode. */
+.mp-edge { position: absolute; top: -20px; left: -20px; z-index: 3; max-width: none; pointer-events: none; }
+.mp-edge[hidden] { display: none; }
 .mp-body { display: grid; grid-template-columns: 246px minmax(0, 1fr); align-items: stretch; gap: 20px; min-width: 0; }
 .mp-art-column { min-width: 0; }
 .mp-art { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; margin: 0; border: 0; background: #eee; border-radius: 13px; overflow: hidden; }
@@ -123,6 +127,7 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
   .mp-queue { grid-column: 1 / -1; max-height: 134px; }
   .mp-track { padding: 11px 10px; font-size: 12px !important; }
   .mp[data-mode=mini] { padding: 0 12px max(12px, env(safe-area-inset-bottom)); justify-items: center; }
+  .mp[data-mode=mini] .mp-shell { width: 100%; max-width: 480px; }
   .mp[data-mode=mini] .mp-panel { width: 100%; max-width: 480px; padding: 10px 38px 10px 10px; }
   .mp[data-mode=mini] .mp-art-column { width: 48px; }
   .mp[data-mode=mini] .mp-main { display: flex; }

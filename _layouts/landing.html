@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
     <link rel="manifest" href="images/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="{{ '/assets/css/music-player.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/music-player.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1341,6 +1341,14 @@
         .solo-release:hover .release-art::before { opacity: .65; }
         .solo-release:hover .release-art::after { opacity: .6; }
       }
+      @media (hover: none) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+        .solo-release.is-scroll-lit .release-art::before { opacity: .65; }
+        .solo-release.is-scroll-lit .release-art::after { opacity: .6; }
+        .solo-release:active .release-surface {
+          transform: scale(.975);
+          transition-duration: 120ms;
+        }
+      }
       @media (max-width: 1150px) and (min-width: 901px), (max-width: 650px) {
         .life-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
         .music-card { min-height: 0; }
@@ -2373,7 +2381,8 @@
     </div>
 
     {% include music-player.html %}
-    <script src="{{ '/assets/js/music-player.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/music-player-effects.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+    <script src="{{ '/assets/js/music-player.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
     {% if site.data.home.album and site.data.home.album.size > 0 %}
     <div class="album" id="photoAlbum" hidden>
@@ -3442,7 +3451,7 @@
         show(0, false);
       })();
 
-      // Soft silver reflection and small perspective response; touch and reduced-motion stay static.
+      // Desktop: soft silver reflection and small perspective response follow the pointer.
       (function () {
         var motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
         document.querySelectorAll('.band-card, .solo-release').forEach(function (card) {
@@ -3478,22 +3487,82 @@
           motion.addEventListener('change', reset);
         });
       })();
-      // Static by default. Fetch and play the VJ only on hover or keyboard focus.
+      // Touch: scroll moves the reflection without moving the card or intercepting gestures.
+      (function () {
+        var motion = window.matchMedia('(hover: none) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference)');
+        var cards = Array.from(document.querySelectorAll('.solo-release'));
+        var visible = new Set();
+        var frame = 0;
+        if (!('IntersectionObserver' in window)) return;
+        function paint() {
+          frame = 0;
+          var height = window.innerHeight;
+          visible.forEach(function (card) {
+            var rect = card.getBoundingClientRect();
+            var progress = Math.max(0, Math.min(1, (height - rect.top) / (height + rect.height)));
+            card.style.setProperty('--sheen-x', (20 + progress * 60).toFixed(1) + '%');
+            card.style.setProperty('--sheen-y', (40 + progress * 20).toFixed(1) + '%');
+            card.style.setProperty('--glare-x', (15 + progress * 70).toFixed(1) + '%');
+            card.style.setProperty('--glare-y', (25 + progress * 25).toFixed(1) + '%');
+            card.classList.add('is-scroll-lit');
+          });
+        }
+        function schedule() {
+          if (motion.matches && !document.hidden && visible.size && !frame) frame = requestAnimationFrame(paint);
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else {
+              visible.delete(entry.target);
+              entry.target.classList.remove('is-scroll-lit');
+            }
+          });
+          schedule();
+        });
+        function configure() {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          observer.disconnect();
+          visible.clear();
+          window.removeEventListener('scroll', schedule);
+          window.removeEventListener('resize', schedule);
+          cards.forEach(function (card) {
+            card.classList.remove('is-scroll-lit');
+            ['--sheen-x', '--sheen-y', '--glare-x', '--glare-y'].forEach(function (property) {
+              card.style.removeProperty(property);
+            });
+            if (motion.matches) observer.observe(card);
+          });
+          if (motion.matches) {
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule, { passive: true });
+          }
+        }
+        motion.addEventListener('change', configure);
+        document.addEventListener('visibilitychange', schedule);
+        configure();
+      })();
+      // Desktop uses hover/focus; touch starts after a half-visible card settles for 300ms.
       (function () {
         var video = document.querySelector('.band-vj');
         if (!video) return;
         var card = video.closest('.band-card');
         var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+        var touch = window.matchMedia('(hover: none), (pointer: coarse)');
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
         var connection = navigator.connection;
         var visible = false;
         var pauseTimer = 0;
+        var dwellTimer = 0;
+        var cardRatio = 0;
+        var touchReady = false;
         function constrained() {
           return reduce.matches || (connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType)));
         }
         function wantsAnimation() {
           return visible && !document.hidden && !constrained() &&
-            ((hover.matches && card.matches(':hover')) || card.matches(':focus-within'));
+            (touch.matches ? touchReady : ((hover.matches && card.matches(':hover')) || card.matches(':focus-within')));
         }
         function reveal() {
           // A cold load or a rapid pointer exit must never replace the logo with a blank video.
@@ -3501,6 +3570,22 @@
         }
         function update() {
           clearTimeout(pauseTimer);
+          if (!touch.matches || !cardRatio || document.hidden || constrained()) {
+            clearTimeout(dwellTimer);
+            dwellTimer = 0;
+            touchReady = false;
+          } else if (!touchReady) {
+            if (cardRatio < .5) {
+              clearTimeout(dwellTimer);
+              dwellTimer = 0;
+            } else if (!dwellTimer) {
+              dwellTimer = setTimeout(function () {
+                dwellTimer = 0;
+                touchReady = true;
+                update();
+              }, 300);
+            }
+          }
           if (!wantsAnimation()) {
             card.classList.remove('is-playing');
             if (!visible || document.hidden || constrained()) video.pause();
@@ -3510,7 +3595,7 @@
           if (!video.getAttribute('src')) video.src = video.dataset.src;
           video.muted = true;
           var play = video.play();
-          if (play) play.then(reveal).catch(function () { /* Keep the static logo if playback is unavailable. */ });
+          if (play) play.then(reveal).catch(function () { card.classList.remove('is-playing'); });
         }
         video.addEventListener('playing', reveal);
         video.addEventListener('error', function () { card.classList.remove('is-playing'); });
@@ -3520,11 +3605,16 @@
         card.addEventListener('focusin', update);
         card.addEventListener('focusout', function () { requestAnimationFrame(update); });
         hover.addEventListener('change', update);
+        touch.addEventListener('change', update);
         if ('IntersectionObserver' in window) {
           new IntersectionObserver(function (entries) {
             visible = entries[0].isIntersecting;
             update();
           }, { threshold: .15 }).observe(video);
+          new IntersectionObserver(function (entries) {
+            cardRatio = entries[0].intersectionRatio;
+            if (touch.matches) update();
+          }, { threshold: [0, .5] }).observe(card);
         }
         document.addEventListener('visibilitychange', update);
         reduce.addEventListener('change', update);

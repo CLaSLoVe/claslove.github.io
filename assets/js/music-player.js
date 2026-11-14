@@ -6,11 +6,14 @@
   const library = JSON.parse(data.textContent);
   const $ = selector => root.querySelector(selector);
   const panel = $('.mp-panel');
+  const surface = $('.mp-shell');
   const audio = $('.mp-audio');
   const cover = $('.mp-cover');
   const seek = $('.mp-seek');
   const status = $('.mp-status');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const effects = window.createMusicPlayerEffects?.({ root, panel, audio, reduce }) ||
+    { setTrack() {}, refresh() {}, stop() {} };
   const albums = new Map();
   const pretty = name => name.replace(/^\d+[\s._-]+/, '').replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   const imageURL = path => library.base + path.replace(/^\//, '');
@@ -21,7 +24,8 @@
     albums.set(meta.folder, {
       folder: meta.folder, title: meta.label,
       cover: meta.cover ? imageURL(meta.cover) : fallbackCover,
-      tracks: meta.tracks.map(track => ({ title: track.title, url: track.url }))
+      tracks: meta.tracks.map(track => ({ title: track.title, url: track.url,
+        energy: track.energy ? imageURL(track.energy) : null }))
     });
   });
   const configuredAlbums = new Set(albums.keys());
@@ -130,8 +134,8 @@
   function transition(nextMode, fromImage) {
     if (nextMode === mode) return;
     // Read the live transformed bounds so reversing an animation never snaps back.
-    const fromRect = mode === 'closed' ? null : panel.getBoundingClientRect();
-    const fromOpacity = mode === 'closed' ? 0 : Number(getComputedStyle(panel).opacity);
+    const fromRect = mode === 'closed' ? null : surface.getBoundingClientRect();
+    const fromOpacity = mode === 'closed' ? 0 : Number(getComputedStyle(surface).opacity);
     const sourceRect = fromImage ? fromImage.getBoundingClientRect() : null;
     clearMotion();
     const previous = mode;
@@ -155,7 +159,7 @@
       $('.mp-meta').removeAttribute('aria-label');
     }
     document.querySelectorAll('[data-music-album]').forEach(button => button.setAttribute('aria-expanded', String(mode === 'expanded' && album && button.dataset.musicAlbum === album.folder)));
-    const toRect = panel.getBoundingClientRect();
+    const toRect = surface.getBoundingClientRect();
     if (!reduce.matches) {
       // One composited surface: artwork, paper and controls share the same clock.
       // Only transform/opacity animate; no per-frame layout or detached cover.
@@ -164,7 +168,7 @@
       const scaleY = fromRect ? fromRect.height / toRect.height : scaleX;
       const x = start ? start.left - toRect.left : toRect.width * .03;
       const y = start ? start.top - toRect.top : 16;
-      animate(panel, [
+      animate(surface, [
         { transformOrigin: 'top left', transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`, opacity: fromOpacity },
         { transformOrigin: 'top left', transform: 'none', opacity: 1 }
       ], { duration: 420, easing: 'cubic-bezier(.22,.8,.25,1)' });
@@ -173,6 +177,7 @@
       }
     }
     (mode === 'expanded' ? $('.mp-dismiss') : $('.mp-art')).focus({ preventScroll: true });
+    effects.refresh();
   }
   function openAlbum(nextAlbum, button) {
     origin = button;
@@ -207,6 +212,7 @@
     index = nextIndex;
     playGeneration++;
     status.textContent = '';
+    effects.setTrack(album.tracks[index]);
     audio.src = album.tracks[index].url;
     $('.mp-title').textContent = album.tracks[index].title;
     $('.mp-queue').querySelectorAll('button').forEach((button, trackIndex) => button.setAttribute('aria-current', String(trackIndex === index)));
@@ -264,6 +270,7 @@
     clearMotion();
     if (wasExpanded) lock(false);
     mode = 'closed';
+    effects.stop();
     playGeneration++;
     audio.pause();
     audio.removeAttribute('src');
@@ -277,7 +284,7 @@
       root.dataset.mode = 'closed';
       root.classList.remove('is-closing');
     };
-    const closing = animate(panel, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.94)' }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    const closing = animate(surface, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px) scale(.94)' }], { duration: 200, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
     if (closing) closing.finished.then(() => { closing.cancel(); finish(); }).catch(() => {}); else finish();
     if ('mediaSession' in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; }
     document.querySelectorAll('[data-music-album]').forEach(button => button.setAttribute('aria-expanded', 'false'));

@@ -13,7 +13,8 @@
 </svg>
 <div class="mp" id="music-player" data-mode="closed" hidden>
   <div class="mp-scrim" aria-hidden="true"></div>
-  <section class="mp-panel" role="dialog" aria-label="Music player" tabindex="-1">
+  <section class="mp-shell">
+  <div class="mp-panel" role="dialog" aria-label="Music player" tabindex="-1">
     <div class="mp-body">
       <div class="mp-art-column">
         <button class="mp-art" type="button" aria-label="Expand music player">
@@ -41,6 +42,8 @@
     </div>
     <p class="mp-status" role="status"></p>
     <div class="mp-mini-progress" aria-hidden="true"></div>
+  </div>
+  <canvas class="mp-edge" aria-hidden="true" hidden></canvas>
   </section>
   <audio class="mp-audio" preload="none"></audio>
 </div>
