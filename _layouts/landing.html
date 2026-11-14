@@ -559,6 +559,32 @@
         color: var(--accent);
         border-bottom-color: var(--accent);
       }
+      .intro-text a.band-name {
+        font-family: var(--sans-font);
+        font-weight: 400;
+        font-size: 0.9em;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+        color: inherit;
+        border-bottom: 1px solid transparent;
+      }
+      .intro-text a.band-name .link-mark {
+        display: inline-block;
+        margin-left: 0.28em;
+        font-family: var(--mono-font);
+        font-size: 0.78em;
+        letter-spacing: 0;
+        transition: transform 200ms ease;
+      }
+      .intro-text a.band-name:hover,
+      .intro-text a.band-name:focus-visible {
+        color: var(--accent);
+        border-bottom-color: currentColor;
+      }
+      .intro-text a.band-name:hover .link-mark,
+      .intro-text a.band-name:focus-visible .link-mark {
+        transform: translate(2px, -2px);
+      }
 
       /* --- 2. Timeline Styling (Education & Experience) --- */
       .timeline-container {
