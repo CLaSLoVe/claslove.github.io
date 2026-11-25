@@ -104,13 +104,6 @@ publications:
     code_url: "https://github.com/RS2002/Skip-BART"
 
   - title: "Magnitude-Modulated Equivariant Adapter for Parameter-Efficient Fine-Tuning of Equivariant Graph Neural Networks"
-    feature_order: 2
-    feature_image: "images/research/mmea.png"
-    feature_image_webp: "images/research/mmea.webp"
-    feature_topic: "AI for Science"
-    feature_alt: "MMEA scalar gating adapter preserving equivariance during fine-tuning"
-    feature_width: 964
-    feature_height: 1234
     category: "AI4Sci"
     venue: "AAAI 2026"
     level: "normal"
@@ -228,6 +221,23 @@ publications:
     abstract: "Converting open-ended natural-language odor descriptions into molecular mixtures that can be physically prepared from an available inventory remains an important challenge in computational olfaction. We propose olBlend, a language-guided framework for molecular mixture retrieval. olBlend first uses MixPOM to predict odor probabilities for candidate molecular pairs and stores these predictions for retrieval. It then uses a language model to translate each odor description into three types of semantic requirements: lead attributes that define the main odor, ambient attributes that describe its background, and absent attributes that should be avoided. A structured scoring algorithm uses the precomputed odor probabilities to score how well each candidate mixture meets these requirements, then retrieves and ranks mixtures from the available inventory. Evaluation on established odor datasets shows that MixPOM improves mixture odor prediction over averaged single-molecule predictions. Retrieval comparisons across natural-language queries demonstrate how background and exclusion requirements guide mixture selection. We further prepare retrieved formulations as physical odor samples, demonstrating the workflow from natural-language descriptions to realizable molecular formulations."
     pdf_url: "https://arxiv.org/pdf/2610.13188"
     code_url: ""
+
+  - title: "Calm Agent: Reframing Agent Interaction around Intermittent Human Attention"
+    feature_order: 2
+    feature_image: "images/research/calm-agent.png"
+    feature_image_webp: "images/research/calm-agent.webp"
+    feature_topic: "Human–Computer Interaction"
+    feature_alt: "Calm Agent architecture linking primary work, on-demand interaction, and background execution through a shared task"
+    feature_width: 2006
+    feature_height: 959
+    category: "HCI"
+    venue: "Arxiv"
+    level: "low"
+    authors: "<b>Dian Jin</b>, Zixun Fu, Guan Wang, Yancheng Yuan"
+    contribution: "Position ongoing agents as calm technology: the task continues at the periphery of attention, and people return only briefly to direct it."
+    abstract: "AI agents can carry out auxiliary tasks while users focus on other work. Yet users still need to understand task state, make changes, and respond when help is required. We argue that agents for ongoing auxiliary tasks should be designed around intermittent human attention: tasks should continue between interactions, and users should be able to return with little effort to understand and control them. We develop this position as Calm Agent. It connects three on-demand interaction modes: Delegate, Adjust, and Check, through a persistent task representation. Generative interaction provides controls and feedback suited to open-ended goals, while existing controls support routine actions. We illustrate these principles with Orvlet, a desktop prototype for background execution and compact task interfaces. We identify challenges in adapting interfaces while preserving continuity, coordinating attention across tasks, providing responsive interaction, and learning user habits over time. The aim is to support continuing task control while protecting attention for primary work."
+    pdf_url: "https://arxiv.org/pdf/2611.32009"
+    code_url: "https://github.com/CLaSLoVe/Orvlet"
 
   - title: "A Novel Method with Encoder-Decoder for Cross-Sensor Adaptation in Surface Shape Sensing with Sparse Strain Sensors"
     category: "HCI"

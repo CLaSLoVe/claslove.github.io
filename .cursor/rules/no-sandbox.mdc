@@ -1,0 +1,10 @@
+---
+description: Run local commands outside the sandbox
+alwaysApply: true
+---
+
+# No sandbox
+
+Do not run shell commands for this project inside the sandbox. Request full permissions (`required_permissions: ["all"]`) for local commands, especially the Jekyll server.
+
+The sandbox blocks `sendfile`. WEBrick then fails with `Errno::EPERM` and images do not load.
