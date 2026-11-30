@@ -18,7 +18,8 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
 .mp button:focus-visible, .mp input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .mp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .mp-scrim { position: absolute; inset: 0; z-index: 0; background: #1a1a1a24; }
-.mp-shell { position: relative; z-index: 2; width: max-content; max-width: 100%; transform-origin: center; }
+/* Keep the original homepage dock offset in the paper reader as well. */
+.mp-shell { margin-bottom: 4.5rem; position: relative; z-index: 2; width: max-content; max-width: 100%; transform-origin: center; }
 .mp-panel { position: relative; z-index: 2; width: 520px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--mp-paper); border: 1px solid var(--mp-line); border-radius: 22px; padding: 16px; transform-origin: center; }
 /* Outside the scrolling panel so its soft light is not clipped in either mode. */
 .mp-edge { position: absolute; top: -20px; left: -20px; z-index: 3; max-width: none; pointer-events: none; }
@@ -76,7 +77,8 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
 .mp-status:empty { display: none; }
 .mp-mini-progress { display: none; }
 .mp[data-mode=expanded] .mp-art { cursor: default; }
-.mp[data-mode=mini] { pointer-events: none; padding: 0 22px max(22px, env(safe-area-inset-bottom)); align-items: end; justify-items: end; }
+.mp[data-mode=mini] { pointer-events: none; padding: 0 max(22px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 22px; align-items: end; justify-items: end; }
+.mp[data-mode=mini] .mp-shell { margin-bottom: 0; }
 .mp[data-mode=mini] .mp-scrim { display: none; }
 .mp[data-mode=mini] .mp-panel { pointer-events: auto; width: 252px; max-width: calc(100vw - 24px); padding: 10px 38px 10px 10px; border-radius: 17px; overflow: hidden; box-shadow: 0 3px 18px #24283c0a; }
 .mp[data-mode=mini] .mp-body { grid-template-columns: 48px minmax(0, 1fr); gap: 11px; align-items: center; }
@@ -111,6 +113,9 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
   /* .mp[data-mode=mini] .mp-next { display: grid; width: 28px; height: 28px; } */
   .mp[data-mode=mini] .mp-dismiss { position: static; width: 28px; height: 28px; margin: 0; }
 }
+@media (max-width: 900px) {
+  .mp-shell { margin-bottom: 3rem; }
+}
 @media (max-width: 620px) {
   .mp { align-items: end; padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
   .mp-panel { width: min(360px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 32px - env(safe-area-inset-bottom)); padding: 18px; border-radius: 23px; }
@@ -126,8 +131,8 @@ button.solo-release { border: 0; padding: 0; text-align: left; cursor: pointer; 
   .mp-timeline { grid-column: 1 / -1; margin-bottom: 1px; }
   .mp-queue { grid-column: 1 / -1; max-height: 134px; }
   .mp-track { padding: 11px 10px; font-size: 12px !important; }
-  .mp[data-mode=mini] { padding: 0 12px max(12px, env(safe-area-inset-bottom)); justify-items: center; }
-  .mp[data-mode=mini] .mp-shell { width: 100%; max-width: 480px; }
+  .mp[data-mode=mini] { padding: 0 max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) 12px; }
+  .mp[data-mode=mini] .mp-shell { width: min(100%, 320px); }
   .mp[data-mode=mini] .mp-panel { width: 100%; max-width: 480px; padding: 10px 38px 10px 10px; }
   .mp[data-mode=mini] .mp-art-column { width: 48px; }
   .mp[data-mode=mini] .mp-main { display: flex; }

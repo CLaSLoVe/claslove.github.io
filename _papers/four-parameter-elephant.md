@@ -1,0 +1,28 @@
+---
+title: Fitting an Elephant with Four non-Zero Parameters
+venue: SIGBOVIK 2026
+level: normal
+authors:
+- Dian Jin
+- Junze Yuan
+contribution: >-
+  Turn von Neumann’s four-parameter elephant into a well-posed curve-fitting problem and give
+  an explicit solution.
+abstract: >-
+  In 1953, Enrico Fermi criticized Dyson's model by quoting Johnny von Neumann: "With four parameters
+  I can fit an elephant, and with five I can make him wiggle his trunk." So far, there have been
+  several attempts to fit an elephant using four parameters, but as the problem has not been well-defined,
+  the current methods do not completely satisfy the requirements. This paper defines the problem
+  and presents an attempt.
+code_url: https://github.com/CLaSLoVe/von-Neumann-elephant
+paper_url: https://sigbovik.org/2026/proceedings.pdf#page=1272
+order: 9
+publication_date: 2026/04/10
+arxiv_id: '2407.07909'
+conference_title: SIGBOVIK
+firstpage: '1268'
+lastpage: '1272'
+issn: 2155-0166
+reading_url: https://arxiv.org/pdf/2407.07909
+topic: MISC
+---

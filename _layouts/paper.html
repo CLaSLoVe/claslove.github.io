@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.background_authors %} | {{ site.title | escape }}{% endunless %}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <meta name="citation_title" content="{{ page.title | escape }}">
+  {% for author in page.authors -%}
+  <meta name="citation_author" content="{{ author | escape }}">
+  {% endfor -%}
+  {% assign fields = 'publication_date,journal_title,conference_title,volume,issue,firstpage,lastpage,doi,issn,isbn,arxiv_id' | split: ',' -%}
+  {% for field in fields -%}
+    {% if page[field] -%}
+  <meta name="citation_{{ field }}" content="{{ page[field] | escape }}">
+    {% endif -%}
+  {% endfor -%}
+  {% if page.article_number -%}
+  <meta name="citation_firstpage" content="{{ page.article_number | escape }}">
+  {% endif -%}
+  {% if page.pdf_path -%}
+  <meta name="citation_pdf_url" content="{{ page.pdf_path | absolute_url | escape }}">
+  {% endif -%}
+  <script defer src="{{ '/assets/js/paper-navigation.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
+</head>
+<body>
+  <div class="sheet{% if page.background_authors %} sheet--author-gas{% endif %}">
+    <nav class="masthead" aria-label="Site navigation">
+      <a class="signature" href="{{ '/' | relative_url }}"><i aria-hidden="true"></i>{% if page.background_authors %}Home{% else %}{{ site.author.name | escape }}{% endif %}</a>
+      <a class="back" href="{{ '/' | relative_url }}#publications"><span aria-hidden="true">←</span> Publications</a>
+    </nav>
+
+    <main><article>
+      {% if page.background_authors %}{% include paper-author-gas.html authors=page.authors %}{% endif %}
+      <header class="paper-header">
+        <p class="imprint">{{ page.venue | escape }}{% assign year = page.publication_date | split: '/' | first %}{% unless page.venue contains year %} <span>·</span> {{ year }}{% endunless %}</p>
+        <h1 class="paper-heading">{{ page.title | escape }}</h1>
+        {% if page.background_authors %}
+        <p class="authors author-gas-note">{% include paper-authors.html paper=page %}</p>
+        {% assign author_sample_size = page.authors.size | at_least: 2 %}
+        {% assign author_set = page.authors | sample: author_sample_size %}
+        <ul class="author-gas-credits" aria-label="Authors">
+          {% for author in author_set %}
+          <li>{{ author | escape }}</li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="authors">{{ page.authors | join: ', ' | escape }}</p>
+        {% endif %}
+      </header>
+
+      <div class="columns">
+        <section class="abstract" aria-labelledby="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>{{ page.abstract | escape }}</p>
+          {% if page.feature_image %}
+          <figure>
+            <picture>
+              {% if page.feature_image_webp %}<source type="image/webp" srcset="{{ page.feature_image_webp | relative_url }}">{% endif %}
+              <img src="{{ page.feature_image | relative_url }}" width="{{ page.feature_width }}" height="{{ page.feature_height }}" loading="lazy" decoding="async" alt="{{ page.feature_alt | escape }}">
+            </picture>
+          </figure>
+          {% endif %}
+        </section>
+        <aside aria-label="Publication details">
+          <h2>Publication</h2>
+          <p class="venue">{{ page.journal_title | default: page.conference_title | default: page.venue | escape }}</p>
+          <p class="citation">{{ year }}{% if page.volume %} · Vol. {{ page.volume }}{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.firstpage %} · pp. {{ page.firstpage }}–{{ page.lastpage }}{% endif %}{% if page.article_number %} · Article {{ page.article_number }}{% endif %}</p>
+          <div class="resources">
+            {% if page.pdf_path %}
+            <a href="{{ page.pdf_path | relative_url }}">PDF</a>
+            <a href="{{ page.paper_url | escape }}">Paper</a>
+            {% elsif page.arxiv_id %}
+            <a href="https://arxiv.org/pdf/{{ page.arxiv_id | escape }}">PDF</a>
+            {% elsif page.reading_url contains '/pdf' %}
+            <a href="{{ page.reading_url | escape }}">PDF</a>
+            {% else %}
+            <a href="{{ page.paper_url | escape }}">Paper</a>
+            {% endif %}
+            {% if page.code_url %}<a href="{{ page.code_url | escape }}">Code</a>{% endif %}
+          </div>
+        </aside>
+      </div>
+    </article></main>
+    <a class="back paper-back" href="{{ '/' | relative_url }}#publications" aria-label="Back to publications" title="Back to publications"><span aria-hidden="true">←</span></a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{%- if include.paper.background_authors -%}
+  Authors are in the background.
+{%- else -%}
+  {%- for author in include.paper.authors -%}
+    {%- if author == site.author.name -%}<b>{{ author | escape }}</b>{%- else -%}{{ author | escape }}{%- endif -%}
+    {%- unless forloop.last -%}, {% endunless -%}
+  {%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,19 @@
+{%- assign author_count = include.authors.size -%}
+{%- assign copies_per_author = 14 -%}
+{%- assign author_indices = (1..author_count) | join: ',' | append: ',' -%}
+{%- capture particle_indices -%}
+  {%- for copy in (1..copies_per_author) -%}{{ author_indices }}{%- endfor -%}
+{%- endcapture -%}
+{%- assign particle_count = author_count | times: copies_per_author -%}
+{%- assign particles = particle_indices | split: ',' | sample: particle_count -%}
+{%- assign coordinates = (0..100) | join: ',' | split: ',' -%}
+{%- assign drift_offsets = '-8,-6,-4,4,6,8' | split: ',' -%}
+{%- assign drift_phases = (1..16) | join: ',' | split: ',' -%}
+<div class="author-gas" aria-hidden="true">
+  {%- for particle in particles %}
+  {%- assign author_index = particle | minus: 1 -%}
+  {%- assign hue = author_index | times: 137 | plus: 24 | modulo: 360 %}
+  <span style="--x: {{ coordinates | sample }}%; --y: {{ coordinates | sample }}%; --hue: {{ hue }};
+    --drift-x: {{ drift_offsets | sample }}px; --drift-y: {{ drift_offsets | sample }}px; --drift-delay: -{{ drift_phases | sample }}s">{{ include.authors[author_index] | escape }}</span>
+  {%- endfor %}
+</div>

@@ -21,7 +21,8 @@ To run the site locally:
 
 Key content/configuration files:
 - `_config.yml` – site-wide settings (title, author info, analytics, etc.).
-- `_data/home.yml` – data for the landing page (about, news, education, publications, awards, life).
+- `_papers/` – one paper per file, shared by the homepage and the individual publication pages.
+- `_data/home.yml` – data for the landing page (about, news, education, awards, life).
 - `_layouts/landing.html` – custom landing page layout and styles.
 - `_pages/about.md` – about page in the default Minimal Mistakes layout.
 

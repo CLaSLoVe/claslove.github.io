@@ -123,7 +123,7 @@
     if (on) {
       oldOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = 'hidden';
-      inertState = Array.from(document.querySelectorAll('.container, .mobile-nav, #sectionNav')).map(el => [el, el.inert]);
+      inertState = Array.from(document.querySelectorAll('#home-view, #paper-view')).map(el => [el, el.inert]);
       inertState.forEach(([el]) => { el.inert = true; });
     } else {
       document.documentElement.style.overflow = oldOverflow;
@@ -288,7 +288,8 @@
     if (closing) closing.finished.then(() => { closing.cancel(); finish(); }).catch(() => {}); else finish();
     if ('mediaSession' in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; }
     document.querySelectorAll('[data-music-album]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-    if (origin) origin.focus({ preventScroll: true });
+    const returnFocus = document.querySelector('#paper-view:not([hidden]) .paper-heading') || origin;
+    returnFocus?.focus({ preventScroll: true });
   }
   $('.mp-dismiss').addEventListener('click', () => mode === 'expanded' ? transition('mini') : close());
   $('.mp-scrim').addEventListener('click', () => transition('mini'));

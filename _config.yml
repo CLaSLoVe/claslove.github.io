@@ -6,6 +6,12 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
+url: "https://claslove.github.io"
+collections:
+  papers:
+    output: true
+    permalink: /papers/:name/
+
 title                    : "Dian Jin"
 description              : "Dian Jin's Homepage"
 repository               : "CLaSLoVe/claslove.github.io"
@@ -118,6 +124,11 @@ kramdown:
 
 # Defaults
 defaults:
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
   # _pages
   - scope:
       path: ""

@@ -10,10 +10,10 @@
     <title>Dian Jin | Homepage</title>
 
     <!-- Icons / PWA -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
-    <link rel="manifest" href="images/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicon-16x16.png' | relative_url }}">
+    <link rel="manifest" href="{{ '/images/site.webmanifest' | relative_url }}">
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="{{ '/assets/css/music-player.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;0,600;1,400&family=Unbounded:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <style>
+    <style id="home-style">
       :root {
         /* Color Palette */
         --bg: #ffffff;
@@ -59,7 +59,12 @@
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      html { scroll-behavior: smooth; }
+      html:focus-within { scroll-behavior: smooth; }
+      html.restoring-papers { scroll-behavior: auto; }
+      .restoring-papers :is(.pub-group, .pub-group-inner, .pub-filter-glider, .pub-card) {
+        transition: none !important;
+        animation: none !important;
+      }
 
       body {
         background-color: var(--bg);
@@ -1706,7 +1711,7 @@
         .brand-avatar-slot > .brand-avatar:hover {
           transform: none;
         }
-        html { scroll-behavior: auto; }
+        html:focus-within { scroll-behavior: auto; }
       }
 
       /* --- Responsive Design --- */
@@ -1838,9 +1843,12 @@
         section { margin-bottom: 3rem; }
       }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url }}">
+    <link id="reader-style" rel="stylesheet" media="not all" href="{{ '/assets/css/paper.css' | relative_url }}">
   </head>
 
   <body id="top">
+    <div id="home-view">
     <div class="mesh-stack" aria-hidden="true">
       <div class="mesh-layer mesh-layer--a"></div>
       <div class="mesh-layer mesh-layer--b"></div>
@@ -1888,14 +1896,14 @@
             Album open entry. Uncomment this button to let the portrait open the floating album.
             {% if site.data.home.album and site.data.home.album.size > 0 %}
             <button type="button" class="brand-avatar-btn" id="albumTrigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="photoAlbum" aria-label="Open photo album">
-              <img class="brand-avatar" src="{{ site.author.avatar }}" alt="" draggable="false">
+              <img class="brand-avatar" src="{{ site.author.avatar | relative_url }}" alt="" draggable="false">
             </button>
             {% elsif site.author.avatar %}
-            <img class="brand-avatar" src="{{ site.author.avatar }}" alt="{{ site.author.name }}" draggable="false">
+            <img class="brand-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" draggable="false">
             {% endif %}
             {% endcomment %}
             {% if site.author.avatar %}
-            <img class="brand-avatar" src="{{ site.author.avatar }}" alt="{{ site.author.name }}" draggable="false">
+            <img class="brand-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" draggable="false">
             {% endif %}
             </div>
             <h1>{{ site.author.name | replace: ' ', '<br>' }}</h1>
@@ -1958,10 +1966,10 @@
             <span class="section-num">01</span>
             <h2 id="research-title">Selected Research</h2>
           </div>
-          {% assign selected = home.publications | where_exp: "pub", "pub.feature_order != nil" | sort: "feature_order" %}
+          {% assign selected = site.papers | where_exp: "pub", "pub.feature_order != nil" | sort: "feature_order" %}
           {% for pub in selected %}
           <article class="research-feature">
-            <a class="research-figure" href="{{ pub.pdf_url }}" target="_blank" rel="noopener" aria-label="Read {{ pub.title | strip_html | escape }}">
+            <a class="research-figure" href="{{ pub.url | relative_url }}" aria-label="Read {{ pub.title | strip_html | escape }}">
               <picture>
                 {% if pub.feature_image_webp %}<source srcset="{{ pub.feature_image_webp | relative_url }}" type="image/webp">{% endif %}
               <img src="{{ pub.feature_image | relative_url }}" alt="{{ pub.feature_alt | escape }}" width="{{ pub.feature_width }}" height="{{ pub.feature_height }}" loading="lazy" decoding="async">
@@ -1969,11 +1977,11 @@
             </a>
             <div class="research-copy">
               <div class="research-meta"><span>{{ pub.feature_topic }}</span><span>{{ pub.venue }}</span></div>
-              <h3><a href="{{ pub.pdf_url }}" target="_blank" rel="noopener">{{ pub.title }}</a></h3>
+              <h3><a href="{{ pub.url | relative_url }}">{{ pub.title | escape }}</a></h3>
               <p class="research-summary">{{ pub.contribution }}</p>
-              <p class="research-authors">{{ pub.authors }}</p>
+              <p class="research-authors">{% include paper-authors.html paper=pub %}</p>
               <div class="research-links">
-                <a href="{{ pub.pdf_url }}" target="_blank" rel="noopener">Paper ↗</a>
+                <a href="{{ pub.reading_url | default: pub.paper_url | escape }}" target="_blank" rel="noopener">Paper ↗</a>
                 {% if pub.code_url and pub.code_url != "" %}<a href="{{ pub.code_url }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
               </div>
             </div>
@@ -2025,7 +2033,7 @@
             <span>Publications</span>
           </div>
 
-          {% assign pub_groups = home.publications | group_by: "category" %}
+          {% assign pub_groups = site.papers | sort: "order" | group_by: "topic" %}
           <!-- Customize your category order here -->
           {% assign cat_order = "Olfactory|AI4Sci|Creative|HCI|MISC" | split:"|" %}
 
@@ -2098,22 +2106,22 @@
                   {% assign level = 'low' %}
                 {% endif %}
                 {% if level == 'high' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.gas_authors %} pub-card--gas{% endif %}"{% if pub.gas_authors %} data-gas-authors="{{ pub.gas_authors | join: '|' }}"{% endif %}>
+                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
                   <div class="pub-header" onclick="togglePub(this)">
                     <div class="pub-info">
-                      <div class="pub-title">{{ pub.title }}
-                        {% assign pdf = pub.pdf_url | default: "" %}
+                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
+                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if pdf != "" or code != "" or project != "" %}
+                        {% if paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf != "" %}<a class="text-btn" href="{{ pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
                         </span>
                         {% endif %}
                       </div>
-                      <div class="pub-authors">{{ pub.authors }}</div>
+                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
                     <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
@@ -2121,7 +2129,7 @@
                   <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract }}</p>
+                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
                       {% endif %}
                     </div>
                   </div>
@@ -2137,22 +2145,22 @@
                   {% assign level = 'low' %}
                 {% endif %}
                 {% if level == 'normal' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.gas_authors %} pub-card--gas{% endif %}"{% if pub.gas_authors %} data-gas-authors="{{ pub.gas_authors | join: '|' }}"{% endif %}>
+                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
                   <div class="pub-header" onclick="togglePub(this)">
                     <div class="pub-info">
-                      <div class="pub-title">{{ pub.title }}
-                        {% assign pdf = pub.pdf_url | default: "" %}
+                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
+                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if pdf != "" or code != "" or project != "" %}
+                        {% if paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf != "" %}<a class="text-btn" href="{{ pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
                         </span>
                         {% endif %}
                       </div>
-                      <div class="pub-authors">{{ pub.authors }}</div>
+                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
                     <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
@@ -2160,7 +2168,7 @@
                   <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract }}</p>
+                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
                       {% endif %}
                     </div>
                   </div>
@@ -2176,22 +2184,22 @@
                   {% assign level = 'low' %}
                 {% endif %}
                 {% if level == 'low' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.gas_authors %} pub-card--gas{% endif %}"{% if pub.gas_authors %} data-gas-authors="{{ pub.gas_authors | join: '|' }}"{% endif %}>
+                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
                   <div class="pub-header" onclick="togglePub(this)">
                     <div class="pub-info">
-                      <div class="pub-title">{{ pub.title }}
-                        {% assign pdf = pub.pdf_url | default: "" %}
+                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
+                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if pdf != "" or code != "" or project != "" %}
+                        {% if paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf != "" %}<a class="text-btn" href="{{ pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
                         </span>
                         {% endif %}
                       </div>
-                      <div class="pub-authors">{{ pub.authors }}</div>
+                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
                       <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
                     </div>
                     <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
@@ -2199,7 +2207,7 @@
                   <div class="pub-details" inert>
                     <div class="pub-inner">
                       {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract }}</p>
+                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
                       {% endif %}
                     </div>
                   </div>
@@ -2341,8 +2349,8 @@
               <div class="band-tag">{{ home.life.band.tagline }}</div>
               <div class="band-identity">
                 <div class="band-visual">
-                  <video class="band-vj" muted loop playsinline preload="none" poster="images/tokamak-vj-poster.jpg" data-src="videos/tokamak-vj.mp4" aria-hidden="true"></video>
-                  <img class="band-static-logo" src="{{ home.life.band.logo }}" alt="" loading="lazy">
+                  <video class="band-vj" muted loop playsinline preload="none" poster="{{ '/images/tokamak-vj-poster.jpg' | relative_url }}" data-src="videos/tokamak-vj.mp4" aria-hidden="true"></video>
+                  <img class="band-static-logo" src="{{ home.life.band.logo | relative_url }}" alt="" loading="lazy">
                 </div>
                 <h3 class="band-title" id="band-title">{{ home.life.band.name_line1 }}<br>{{ home.life.band.name_line2 }}</h3>
                 <p class="band-role">{{ home.life.band.role }}</p>
@@ -2358,7 +2366,7 @@
                 <button type="button" class="solo-release" data-music-album="{{ project.folder }}" aria-controls="music-player" aria-expanded="false" aria-label="Play {{ project.label }}">
                   <span class="release-surface">
                   <span class="release-art">
-                    <img src="{{ project.cover }}" alt="{{ project.label }} album cover" loading="lazy">
+                    <img src="{{ project.cover | relative_url }}" alt="{{ project.label }} album cover" loading="lazy">
                   </span>
                   <span class="release-title">{{ project.label }}</span>
                   </span>
@@ -2380,7 +2388,10 @@
       </main>
     </div>
 
+    </div>
+    <div id="paper-view" hidden></div>
     {% include music-player.html %}
+    <script defer src="{{ '/assets/js/music-paper-navigation.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/music-player-effects.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     <script src="{{ '/assets/js/music-player.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
@@ -2528,6 +2539,51 @@
           syncGlider(btnEl);
         }
 
+        // A snapshot belongs to this particular homepage history entry.
+        const paperLinks = document.querySelectorAll('.pub-title > a, .research-copy h3 a, .research-figure');
+        paperLinks.forEach(link => link.addEventListener('click', event => {
+          if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+          const paperVisit = {
+            section: link.closest('section').id,
+            href: link.href,
+            figure: link.matches('.research-figure'),
+            filter: groupsRoot.dataset.pubFilter,
+            offset: link.getBoundingClientRect().top,
+            savedAt: Date.now()
+          };
+          history.replaceState({ ...history.state, paperVisit }, '');
+          history.scrollRestoration = 'manual';
+        }));
+
+        function restorePaperList() {
+          const visit = history.state?.paperVisit;
+          if (!visit) return;
+          const expired = Date.now() - visit.savedAt > 2 * 60 * 60 * 1000;
+          const root = document.documentElement;
+          root.classList.add('restoring-papers');
+          const filter = expired ? 'all' : visit.filter;
+          const button = Array.from(track.querySelectorAll('button')).find(b => b.dataset.pubFilter === filter);
+          if (button && groupsRoot.dataset.pubFilter !== filter) setFilter(filter, button);
+          const link = Array.from(paperLinks).find(a => a.href === visit.href &&
+            a.closest('section').id === visit.section && a.matches('.research-figure') === visit.figure);
+          if (expired || !link) {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          } else {
+            link.focus({ preventScroll: true });
+            window.scrollBy({ top: link.getBoundingClientRect().top - visit.offset, behavior: 'instant' });
+          }
+        }
+
+        document.addEventListener('paper-list-return', restorePaperList);
+        const traversal = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+        if (traversal) restorePaperList();
+        window.addEventListener('pageshow', event => {
+          if (!event.persisted && !traversal) return;
+          restorePaperList();
+          // The browser applies native scroll restoration after pageshow.
+          requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
+        });
+
         wrap.querySelectorAll('.pub-filter-btn').forEach(function (btn) {
           btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
           const label = btn.textContent.trim();
@@ -2544,6 +2600,7 @@
           });
           btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) animateLetters(btn); });
           btn.addEventListener('click', function () {
+            document.documentElement.classList.remove('restoring-papers');
             animateLetters(btn, true);
             setFilter(btn.getAttribute('data-pub-filter'), btn);
           });
