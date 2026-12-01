@@ -23,8 +23,8 @@
   <meta name="citation_pdf_url" content="{{ page.pdf_path | absolute_url | escape }}">
   {% endif -%}
   <script defer src="{{ '/assets/js/paper-navigation.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <div class="sheet{% if page.background_authors %} sheet--author-gas{% endif %}">
@@ -91,8 +91,16 @@
                 {% endif %}
                 <form method="dialog"><button type="submit" aria-label="Close enlarged figure" autofocus>×</button></form>
               </div>
-              <a class="viewer-original" target="_blank" rel="noopener" aria-label="Open original image in a new tab"></a>
-              <div class="viewer-caption"></div>
+              <div class="viewer-stage">
+                {% for figure in figures %}
+                <a class="viewer-original" href="{{ figure.feature_image | relative_url }}" target="_blank" rel="noopener" aria-label="Open original image in a new tab" inert>
+                  <img src="{{ figure.feature_image_webp | default: figure.feature_image | relative_url }}" width="{{ figure.feature_width }}" height="{{ figure.feature_height }}" alt="{{ figure.feature_alt | escape }}" loading="lazy" decoding="async">
+                </a>
+                {% endfor %}
+              </div>
+              <div class="viewer-caption">
+                {% for figure in figures %}<span inert>{{ figure.feature_caption | escape }}</span>{% endfor %}
+              </div>
             </div>
           </dialog>
           {% endif %}

@@ -1844,7 +1844,7 @@
       }
     </style>
     <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url }}">
-    <link id="reader-style" rel="stylesheet" media="not all" href="{{ '/assets/css/paper.css' | relative_url }}">
+    <link id="reader-style" rel="stylesheet" media="not all" href="{{ '/assets/css/paper.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
 
   <body id="top">
@@ -2395,7 +2395,7 @@
     <div id="paper-view" hidden></div>
     {% include music-player.html %}
     <script defer src="{{ '/assets/js/music-paper-navigation.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/music-player-effects.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     <script src="{{ '/assets/js/music-player.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 

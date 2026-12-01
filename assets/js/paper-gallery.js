@@ -8,37 +8,57 @@ document.addEventListener('click', event => {
   event.preventDefault();
 
   const links = Array.from(gallery.querySelectorAll('.paper-figure-link'));
-  const original = viewer.querySelector('.viewer-original');
-  const caption = viewer.querySelector('.viewer-caption');
+  const stage = viewer.querySelector('.viewer-stage');
+  const slides = Array.from(stage.querySelectorAll('.viewer-original'));
+  const captions = viewer.querySelector('.viewer-caption').children;
   const count = viewer.querySelector('.viewer-count');
   let index = links.indexOf(opener);
+  let revision = 0;
 
-  function show(position) {
-    index = (position + links.length) % links.length;
-    const link = links[index];
-    const image = new Image();
-    image.alt = link.querySelector('img').alt;
-    image.src = link.href;
-    original.href = link.href;
-    original.replaceChildren(image);
-    caption.textContent = link.closest('figure').querySelector('[itemprop="caption"]')?.textContent || '';
-    if (count) count.textContent = `${index + 1} / ${links.length}`;
+  stage.style.aspectRatio = Math.min(...slides.map(slide => {
+    const image = slide.firstElementChild;
+    return Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+  }));
+
+  function select(position) {
+    const focusImage = stage.contains(document.activeElement);
+    slides.forEach((slide, i) => {
+      slide.inert = i !== position;
+      captions[i].inert = i !== position;
+    });
+    if (focusImage) slides[position].focus({ preventScroll: true });
+    if (count) count.textContent = `${position + 1} / ${slides.length}`;
+  }
+
+  async function step(delta) {
+    index = (index + delta + slides.length) % slides.length;
+    const request = ++revision;
+    const image = slides[index].firstElementChild;
+    image.loading = 'eager';
+    try {
+      await image.decode();
+    } catch {
+      // Keep the alt text and the original-file link available on a load failure.
+    }
+    if (request === revision && viewer.open) select(index);
   }
 
   viewer.onclick = click => {
     if (click.target === viewer) viewer.close();
-    const step = click.target.closest('button[data-step]');
-    if (step) show(index + Number(step.dataset.step));
+    const button = click.target.closest('button[data-step]');
+    if (button) step(Number(button.dataset.step));
   };
   viewer.onkeydown = key => {
     if (!count || !['ArrowLeft', 'ArrowRight'].includes(key.key)) return;
     key.preventDefault();
-    show(index + (key.key === 'ArrowLeft' ? -1 : 1));
+    step(key.key === 'ArrowLeft' ? -1 : 1);
   };
   viewer.onclose = () => {
+    ++revision;
     if (opener.isConnected) opener.focus({ preventScroll: true });
   };
 
-  show(index);
+  slides[index].firstElementChild.loading = 'eager';
+  select(index);
   viewer.showModal();
 });
