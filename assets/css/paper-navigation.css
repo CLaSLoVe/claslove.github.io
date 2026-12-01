@@ -1,6 +1,5 @@
 .pub-title > a, .research-copy h3 a {
-  display: inline-block;
-  max-width: 100%;
+  display: inline;
   border-radius: 2px;
   text-decoration: underline;
   text-decoration-color: transparent;

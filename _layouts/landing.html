@@ -1053,7 +1053,7 @@
       }
 
       .pub-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
-      .pub-title { font: 600 1.1rem/1.35 var(--reading-font); color: var(--fg); }
+      .pub-title { font: 600 1.1rem/1.35 var(--reading-font); color: var(--fg); cursor: auto; }
       .pub-authors { margin: 0.18rem 0 0.12rem; font: 400 0.9375rem/1.4 var(--reading-font); color: #535860; }
       .pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.85rem; }
       .pub-venue { color: #575e67; font: 400 0.875rem/1.45 var(--reading-font); }
@@ -2037,7 +2037,7 @@
                   <div data-order="{{ pub.order }}" data-level="{{ level }}" data-topic="{{ pub.topic | escape }}" class="pub-card{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
                     <div class="pub-header" onclick="togglePub(this)">
                       <div class="pub-info">
-                        <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a></div>
+                        <div class="pub-title" onclick="event.stopPropagation()"><a href="{{ pub.url | relative_url }}">{{ pub.title | escape }}</a></div>
                         <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
                         <div class="pub-meta">
                           <span class="pub-venue">{% include paper-venue.html paper=pub with_year=true %}</span>
