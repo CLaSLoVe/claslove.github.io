@@ -1,6 +1,7 @@
 ---
 title: 'AI Glyph: Seeding Doubt in Unintended Screen Photos with Generation-Like Text Artifacts'
 feature_image: images/research/ai-glyph-fig1.webp
+gallery_label: Figure 1. A three-panel comic
 feature_width: 2172
 feature_height: 724
 feature_alt: >-
@@ -14,6 +15,7 @@ feature_license: CC BY 4.0
 feature_license_url: https://creativecommons.org/licenses/by/4.0/
 additional_figures:
   - feature_image: images/research/ai-glyph.webp
+    gallery_label: Figure 2. A photo of the screen
     feature_width: 1283
     feature_height: 950
     feature_alt: Photograph of a monitor showing a Chinese webpage with altered characters.

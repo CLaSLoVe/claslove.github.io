@@ -23,6 +23,7 @@
   <meta name="citation_pdf_url" content="{{ page.pdf_path | absolute_url | escape }}">
   {% endif -%}
   <script defer src="{{ '/assets/js/paper-navigation.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
 </head>
 <body>
@@ -58,25 +59,42 @@
           {% if page.feature_image %}
           {% assign figures = '' | split: ',' | push: page %}
           {% if page.additional_figures %}{% assign figures = figures | concat: page.additional_figures %}{% endif %}
+          <div class="paper-gallery" role="group" aria-label="Paper figures">
           {% for figure in figures %}
           {% assign source_url = figure.feature_source_url | default: page.feature_source_url %}
           {% assign license_url = figure.feature_license_url | default: page.feature_license_url %}
-          <figure>
-            <a class="paper-figure-link" href="{{ figure.feature_image | relative_url }}" aria-label="Open full-size image: {{ figure.feature_alt | escape }}">
+          <figure itemscope itemtype="https://schema.org/ImageObject">
+            {% if source_url %}<link itemprop="isBasedOn" href="{{ source_url | escape }}">{% endif %}
+            {% if license_url %}<link itemprop="license" href="{{ license_url | escape }}">{% endif %}
+            <a class="paper-figure-link" href="{{ figure.feature_image | relative_url }}" aria-haspopup="dialog" aria-label="Enlarge image: {{ figure.feature_alt | escape }}">
               <picture>
                 {% if figure.feature_image_webp %}<source type="image/webp" srcset="{{ figure.feature_image_webp | relative_url }}">{% endif %}
-                <img src="{{ figure.feature_image | relative_url }}" width="{{ figure.feature_width }}" height="{{ figure.feature_height }}" loading="lazy" decoding="async" alt="{{ figure.feature_alt | escape }}">
+                <img itemprop="contentUrl" src="{{ figure.feature_image | relative_url }}" width="{{ figure.feature_width }}" height="{{ figure.feature_height }}" loading="lazy" decoding="async" alt="{{ figure.feature_alt | escape }}">
               </picture>
             </a>
             {% if figure.feature_caption %}
             <figcaption>
-              {{ figure.feature_caption | escape }}
-              {% if source_url %}<a href="{{ source_url | escape }}">Figure source</a>{% endif %}
-              {% if license_url %} · <a rel="license" href="{{ license_url | escape }}">{{ figure.feature_license | default: page.feature_license | escape }}</a>{% endif %}
+              {% if figure.gallery_label %}<span class="gallery-label">{{ figure.gallery_label | escape }}</span>{% endif %}
+              <span itemprop="caption">{{ figure.feature_caption | escape }}</span>
             </figcaption>
             {% endif %}
           </figure>
           {% endfor %}
+          </div>
+          <dialog class="paper-viewer" aria-label="Enlarged figure">
+            <div class="viewer-panel">
+              <div class="viewer-controls">
+                {% if figures.size > 1 %}
+                <button type="button" data-step="-1" aria-label="Previous figure">←</button>
+                <span class="viewer-count" aria-live="polite"></span>
+                <button type="button" data-step="1" aria-label="Next figure">→</button>
+                {% endif %}
+                <form method="dialog"><button type="submit" aria-label="Close enlarged figure" autofocus>×</button></form>
+              </div>
+              <a class="viewer-original" target="_blank" rel="noopener" aria-label="Open original image in a new tab"></a>
+              <div class="viewer-caption"></div>
+            </div>
+          </dialog>
           {% endif %}
         </section>
         <aside aria-label="Publication details">
