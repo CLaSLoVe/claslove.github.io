@@ -59,11 +59,11 @@
           {% if page.feature_image %}
           {% assign figures = '' | split: ',' | push: page %}
           {% if page.additional_figures %}{% assign figures = figures | concat: page.additional_figures %}{% endif %}
-          <div class="paper-gallery" role="group" aria-label="Paper figures">
+          <div class="paper-gallery" id="figures" role="group" aria-label="Paper figures">
           {% for figure in figures %}
           {% assign source_url = figure.feature_source_url | default: page.feature_source_url %}
           {% assign license_url = figure.feature_license_url | default: page.feature_license_url %}
-          <figure itemscope itemtype="https://schema.org/ImageObject">
+          <figure itemscope itemtype="https://schema.org/ImageObject" style="--figure-ratio: {{ figure.feature_width | times: 1.0 | divided_by: figure.feature_height }}">
             {% if source_url %}<link itemprop="isBasedOn" href="{{ source_url | escape }}">{% endif %}
             {% if license_url %}<link itemprop="license" href="{{ license_url | escape }}">{% endif %}
             <a class="paper-figure-link" href="{{ figure.feature_image | relative_url }}" aria-haspopup="dialog" aria-label="Enlarge image: {{ figure.feature_alt | escape }}">
@@ -73,9 +73,15 @@
               </picture>
             </a>
             {% if figure.feature_caption %}
+            <meta itemprop="caption" content="{{ figure.feature_caption | escape }}">
+            {% assign preview_caption = figure.gallery_label | default: figure.feature_caption %}
+            {% assign figure_id = preview_caption | split: '. ' | first %}
+            {% assign first_word = figure_id | split: ' ' | first %}
             <figcaption>
-              {% if figure.gallery_label %}<span class="gallery-label">{{ figure.gallery_label | escape }}</span>{% endif %}
-              <span itemprop="caption">{{ figure.feature_caption | escape }}</span>
+              {% if first_word == 'Figure' %}
+              <span class="figure-index">{{ figure_id | replace_first: 'Figure', 'Fig.' | escape }}</span>
+              {{ preview_caption | remove_first: figure_id | remove_first: '. ' | escape }}
+              {% else %}{{ preview_caption | escape }}{% endif %}
             </figcaption>
             {% endif %}
           </figure>
@@ -83,13 +89,9 @@
           </div>
           <dialog class="paper-viewer" aria-label="Enlarged figure">
             <div class="viewer-panel">
-              <div class="viewer-controls">
-                {% if figures.size > 1 %}
-                <button type="button" data-step="-1" aria-label="Previous figure">←</button>
-                <span class="viewer-count" aria-live="polite"></span>
-                <button type="button" data-step="1" aria-label="Next figure">→</button>
-                {% endif %}
-                <form method="dialog"><button type="submit" aria-label="Close enlarged figure" autofocus>×</button></form>
+              <div class="viewer-header">
+                <span class="viewer-title" title="{{ page.title | escape }}">{{ page.title | split: ': ' | first | escape }}</span>
+                <form method="dialog"><button class="viewer-close" type="submit" aria-label="Close enlarged figure" autofocus></button></form>
               </div>
               <div class="viewer-stage">
                 {% for figure in figures %}
@@ -98,8 +100,17 @@
                 </a>
                 {% endfor %}
               </div>
-              <div class="viewer-caption">
-                {% for figure in figures %}<span inert>{{ figure.feature_caption | escape }}</span>{% endfor %}
+              <div class="viewer-footer">
+                <div class="viewer-caption">
+                  {% for figure in figures %}<span inert>{{ figure.feature_caption | escape }}</span>{% endfor %}
+                </div>
+                {% if figures.size > 1 %}
+                <div class="viewer-controls">
+                  <button type="button" data-step="-1" aria-label="Previous figure"></button>
+                  <span class="viewer-count" aria-live="polite"></span>
+                  <button type="button" data-step="1" aria-label="Next figure"></button>
+                </div>
+                {% endif %}
               </div>
             </div>
           </dialog>
