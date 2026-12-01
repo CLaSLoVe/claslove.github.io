@@ -37,7 +37,7 @@ abstract: >-
   controlling substitution frequency. We compare screenshots of the English and Chinese
   Wikipedia articles on wikis across off and four intensity settings, and demonstrate the
   modified lettering in a real camera photograph of a physical monitor.
-paper_url: https://doi.org/10.6084/m9.figshare.35166679.v1
+paper_url: https://figshare.com/articles/preprint/AI_Glyph_Seeding_Doubt_in_Unintended_Screen_Photos_with_Generation-Like_Text_Artifacts/35166679
 pdf_url: https://ndownloader.figshare.com/files/72076516
 code_url: https://github.com/CLaSLoVe/AI-Glyph-Plugin
 doi: 10.6084/m9.figshare.35166679.v1

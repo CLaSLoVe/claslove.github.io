@@ -25,7 +25,7 @@ abstract: >-
   the current methods do not completely satisfy the requirements. This paper defines the problem
   and presents an attempt.
 code_url: https://github.com/CLaSLoVe/von-Neumann-elephant
-paper_url: https://sigbovik.org/2026/proceedings.pdf#page=1272
+paper_url: https://arxiv.org/abs/2407.07909
 order: 9
 publication_date: 2026/04/10
 arxiv_id: '2407.07909'
@@ -33,6 +33,6 @@ conference_title: SIGBOVIK
 firstpage: '1268'
 lastpage: '1272'
 issn: 2155-0166
-reading_url: https://arxiv.org/pdf/2407.07909
+reading_url: https://sigbovik.org/2026/proceedings.pdf#page=1272
 topic: MISC
 ---

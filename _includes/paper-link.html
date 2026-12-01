@@ -1,7 +1,11 @@
 {%- assign paper = include.paper -%}
-{%- assign url = paper.pdf_url | default: paper.pdf_path | default: paper.reading_url | default: paper.paper_url -%}
+{%- assign url = paper.paper_url -%}
 {%- if url == nil or url == empty -%}
-  {%- if paper.arxiv_id %}{% assign url = 'https://arxiv.org/pdf/' | append: paper.arxiv_id %}{% endif -%}
+  {%- if paper.arxiv_id -%}
+    {%- assign url = 'https://arxiv.org/abs/' | append: paper.arxiv_id -%}
+  {%- elsif paper.doi -%}
+    {%- assign url = 'https://doi.org/' | append: paper.doi -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if url and url != '' -%}
 <a href="{{ url | relative_url | escape }}"{% if include.home %} target="_blank" rel="noopener"{% endif %}{% if include.card %} onclick="event.stopPropagation()"{% endif %}>Paper</a>
