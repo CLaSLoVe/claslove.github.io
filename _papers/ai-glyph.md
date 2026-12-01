@@ -20,7 +20,7 @@ additional_figures:
     feature_caption: >-
       Figure 2. A camera photograph of a monitor with AI Glyph set to maximum intensity.
       The altered Chinese characters are visible in the page heading and body text.
-venue: Figshare preprint
+venue: Preprint
 level: low
 authors:
 - Dian Jin
