@@ -2,5 +2,5 @@
 {%- assign name = paper.venue_name | default: paper.conference_title | default: paper.journal_title | default: paper.venue -%}
 {%- assign year = paper.publication_date | append: '' | slice: 0, 4 -%}
 {{- name | escape -}}
-{%- if paper.venue and paper.venue != name %} ({{ paper.venue | escape }}){% endif -%}
+{%- if paper.venue and paper.venue != name and name != paper.journal_title %} ({{ paper.venue | escape }}){% endif -%}
 {%- if include.with_year and year != '' %}, {{ year }}{% endif -%}
