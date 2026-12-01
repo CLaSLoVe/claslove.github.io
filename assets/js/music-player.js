@@ -67,13 +67,13 @@
       const title = document.createElement('span');
       title.className = 'release-title';
       title.textContent = album.title;
-      const surface = document.createElement('span');
+      const surface = document.createElement('div');
       surface.className = 'release-surface';
-      surface.append(art, title);
-      button.append(surface);
+      button.append(art, title);
+      surface.append(button);
       const item = document.createElement('div');
       item.className = 'solo-release-item';
-      item.append(button);
+      item.append(surface);
       releases.append(item);
     }
     if (button) {

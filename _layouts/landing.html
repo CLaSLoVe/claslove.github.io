@@ -1139,8 +1139,8 @@
       /* --- Life / Noise --- */
       .life-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: .75rem;
         perspective: 1400px;
       }
       .music-card {
@@ -1150,8 +1150,7 @@
         isolation: isolate;
         overflow: hidden;
         min-width: 0;
-        min-height: 360px;
-        padding: clamp(1.25rem, 1.8vw, 1.6rem);
+        padding: .85rem 1rem;
         border: 1px solid #e3e3e3;
         border-radius: 9px;
         display: flex;
@@ -1160,22 +1159,22 @@
         transition: border-color 500ms ease;
       }
       .band-card {
-        color: #e7e5e9;
-        background: #09090b;
+        padding: clamp(.9rem, 1.7vw, 1.4rem);
+        color: #fff;
+        background: radial-gradient(ellipse at top left, #2b1e32, #09090b 80%);
         border-color: #1e1b23;
-        box-shadow: 0 10px 28px rgba(15,15,25,.1);
       }
       .band-card::before {
         content: '';
         position: absolute;
         inset: 0;
-        z-index: -1;
+        z-index: 1;
         pointer-events: none;
-        background: radial-gradient(ellipse at 0% 0%, #32203f80, transparent 70%), radial-gradient(ellipse at 100% 100%, #15233155, transparent 65%);
+        background: linear-gradient(90deg, #0d0b13dc, #0d0b13b8 36%, #0d0b1366 62%, transparent 90%);
       }
-      .band-tag { font: 400 .65rem/1.4 var(--mono-font); color: #aaa5af; letter-spacing: .04em; }
-      .band-identity { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: .35rem 0 .7rem; }
-      .band-visual { position: relative; width: 100%; aspect-ratio: 2.6 / 1; overflow: hidden; margin-bottom: .65rem; pointer-events: none; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform 500ms ease; }
+      .band-tag { font: 400 .75rem/1.4 var(--mono-font); color: #ddd6e0; letter-spacing: .06em; }
+      .band-identity { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: flex-start; text-shadow: 0 1px 4px #09090bcc; }
+      .band-visual { position: absolute; inset: 0; overflow: hidden; pointer-events: none; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform 500ms ease; }
       .band-vj {
         position: absolute;
         inset: 0;
@@ -1203,35 +1202,43 @@
       /* A slow, staggered dissolve keeps the two marks from doubling up. */
       .band-card.is-playing .band-vj { opacity: .9; transition: opacity 600ms cubic-bezier(.22,.61,.36,1) 300ms; }
       .band-card.is-playing .band-static-logo { opacity: 0; transition: opacity 300ms ease-in-out; }
-      .band-title { font: 700 clamp(1.65rem, 8.4cqi, 2.6rem)/1.1 var(--sans-font); letter-spacing: -.04em; }
-      .band-role { font: 400 .95rem/1.5 var(--serif-font); color: #b6b0bc; margin-top: .35rem; }
-      .band-link { align-self: flex-start; color: inherit; text-decoration: none; font: 400 .75rem/1.6 var(--mono-font); border-bottom: 1px solid #a5a0ac; padding-bottom: .15rem; }
+      .band-title { margin: auto 0 .35rem; padding-top: .55rem; font: 800 clamp(1.9rem, 10.5cqi, 3.6rem)/1.02 var(--sans-font); letter-spacing: -.05em; }
+      .band-role { font: 400 1.125rem/1.3 var(--serif-font); color: #f2edf4; }
+      .band-link { margin-top: .65rem; color: inherit; text-underline-offset: .22em; text-decoration-color: #bbb2c1; font: 400 .8125rem/1.5 var(--mono-font); }
+      .band-link:hover, .band-link:focus-visible { text-decoration: underline; }
+      @media (pointer: coarse) {
+        .band-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0; }
+      }
       .music-arrow { display: inline-block; margin-left: .5rem; transition: transform 300ms ease; }
       .band-link:hover .music-arrow, .band-link:focus-visible .music-arrow { transform: translate(2px, -2px); }
-      .band-link:focus-visible, .solo-release:focus-visible { outline: 2px solid #8585aa; outline-offset: 5px; }
-      .solo-projects { background: #fcfcfb; }
-      .solo-heading { font: 700 clamp(1.2rem, 6cqi, 1.6rem)/1.3 var(--sans-font); letter-spacing: -.035em; }
-      .solo-list { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-content: center; padding: 1rem 0 .25rem; }
+      .band-link:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+      .solo-release:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+      .solo-projects { padding: 3px; background: #fcfbf9; }
+      .solo-heading { margin: 0; padding: .35rem .45rem .45rem; font: 700 1rem/1.3 var(--sans-font); letter-spacing: -.035em; }
+      .solo-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+      .solo-release-item { min-width: 0; }
       .solo-release {
         display: flex;
         flex-direction: column;
+        align-items: center;
+        width: 100%;
         min-width: 0;
         color: inherit;
         text-decoration: none;
         background: transparent;
       }
-      /* Keep the button's hit area still while its visual surface tilts. */
       .release-surface {
-        display: flex;
-        flex-direction: column;
+        position: relative;
+        display: block;
         width: 100%;
-        min-width: 0;
-        pointer-events: none;
-        border-radius: 8px;
-        background: #fff;
-        box-shadow: 0 0 0 1px #20262d0a, 0 3px 10px #20262d08;
-        transform: perspective(900px) rotateX(0deg) rotateY(0deg);
-        transition: transform 650ms cubic-bezier(.22,1,.36,1), box-shadow 650ms ease;
+        overflow: hidden;
+        border-radius: 5px;
+        transform: perspective(900px);
+        transition: transform 550ms cubic-bezier(.22,1,.36,1), box-shadow 550ms ease;
       }
       .release-art {
         position: relative;
@@ -1240,7 +1247,6 @@
         display: block;
         width: 100%;
         aspect-ratio: 1;
-        border-radius: 8px 8px 0 0;
       }
       .release-art::before, .release-art::after {
         content: '';
@@ -1267,17 +1273,29 @@
         box-shadow: inset 0 1px 0 #ffffff70, inset 1px 0 0 #ffffff20, inset 0 -1px 0 #17212b18;
       }
       .release-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .release-title { display: block; padding: .75rem .7rem .8rem; font: 400 clamp(.72rem, 3.3cqi, .9rem)/1.4 var(--mono-font); letter-spacing: -.035em; }
-      .solo-release:focus-visible .release-surface {
-        transform: perspective(900px) translateY(-2px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-        box-shadow: 0 0 0 1px #71808f26, 0 8px 20px #20262d12;
+      .release-title {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .35rem;
+        padding: 1.6rem .75rem var(--caption-bottom, .55rem);
+        color: white;
+        background: linear-gradient(transparent, rgb(8 10 16 / .76) 65%, rgb(8 10 16 / .87));
+        font: 600 clamp(.94rem, 4.2cqi, 1.15rem)/1.25 var(--reading-font);
+      }
+      .release-surface:has(> .release-link) { --caption-bottom: calc(var(--link-height, 1.6rem) + .25rem); }
+      .solo-release-item:has(:focus-visible) .release-surface {
+        transform: perspective(900px) translateY(-3px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        box-shadow: 1px 5px 8px #30261c33;
       }
       .solo-release:focus-visible .release-art::before { opacity: .65; }
       .solo-release:focus-visible .release-art::after { opacity: .6; }
       @media (hover: hover) and (pointer: fine) {
-        .solo-release:hover .release-surface {
-          transform: perspective(900px) translateY(-2px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-          box-shadow: 0 0 0 1px #71808f26, 0 8px 20px #20262d12;
+        .solo-release-item:hover .release-surface {
+          transform: perspective(900px) translateY(-3px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+          box-shadow: 1px 5px 8px #30261c33;
         }
         .solo-release:hover .release-art::before { opacity: .65; }
         .solo-release:hover .release-art::after { opacity: .6; }
@@ -1285,18 +1303,13 @@
       @media (hover: none) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference) {
         .solo-release.is-scroll-lit .release-art::before { opacity: .65; }
         .solo-release.is-scroll-lit .release-art::after { opacity: .6; }
-        .solo-release:active .release-surface {
+        .solo-release-item:has(.solo-release:active) .release-surface {
           transform: scale(.975);
           transition-duration: 120ms;
         }
       }
-      @media (max-width: 1150px) and (min-width: 901px), (max-width: 650px) {
-        .life-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
-        .music-card { min-height: 0; }
-        .band-visual { max-width: 420px; align-self: center; }
-      }
       @media (prefers-reduced-motion: reduce) {
-        .music-card, .music-card *, .release-art::before, .release-art::after { transition: none !important; animation: none !important; }
+        .music-card, .music-card *, .release-art::before, .release-art::after, .release-title::after { transition: none !important; animation: none !important; }
         .music-card, .music-card .solo-release, .release-surface, .band-visual { transform: none !important; }
       }
 
@@ -2172,16 +2185,16 @@
 
           <div class="life-grid">
             <article class="music-card band-card" aria-labelledby="band-title">
-              <div class="band-tag">{{ home.life.band.tagline }}</div>
               <div class="band-identity">
-                <div class="band-visual">
-                  <video class="band-vj" muted loop playsinline preload="none" poster="{{ '/images/tokamak-vj-poster.jpg' | relative_url }}" data-src="videos/tokamak-vj.mp4" aria-hidden="true"></video>
-                  <img class="band-static-logo" src="{{ home.life.band.logo | relative_url }}" alt="" loading="lazy">
-                </div>
+                <div class="band-tag">{{ home.life.band.tagline }}</div>
                 <h3 class="band-title" id="band-title">{{ home.life.band.name_line1 }}<br>{{ home.life.band.name_line2 }}</h3>
                 <p class="band-role">{{ home.life.band.role }}</p>
+                <a class="band-link" href="{{ home.life.band.link }}" target="_blank" rel="noopener noreferrer">Visit band site <span class="music-arrow" aria-hidden="true">↗</span></a>
               </div>
-              <a class="band-link" href="{{ home.life.band.link }}" target="_blank" rel="noopener noreferrer">Visit band site <span class="music-arrow" aria-hidden="true">↗</span></a>
+              <div class="band-visual">
+                <video class="band-vj" muted loop playsinline preload="none" poster="{{ '/images/tokamak-vj-poster.jpg' | relative_url }}" data-src="videos/tokamak-vj.mp4" aria-hidden="true"></video>
+                <img class="band-static-logo" src="{{ home.life.band.logo | relative_url }}" alt="" loading="lazy">
+              </div>
             </article>
 
             <article class="music-card solo-projects" aria-labelledby="solo-title">
@@ -2189,17 +2202,17 @@
               <div class="solo-list">
                 {% for project in home.life.projects %}
                 <div class="solo-release-item">
-                <button type="button" class="solo-release" data-music-album="{{ project.folder }}" aria-controls="music-player" aria-expanded="false" aria-label="Play {{ project.label }}">
-                  <span class="release-surface">
-                  <span class="release-art">
-                    <img src="{{ project.cover | relative_url }}" alt="{{ project.label }} album cover" loading="lazy">
-                  </span>
-                  <span class="release-title">{{ project.label }}</span>
-                  </span>
-                </button>
-                {% if project.url and project.url != '' %}
-                <a class="release-link" href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.label | escape }} — Released on NetEase (opens in a new tab)">Released on NetEase ↗</a>
-                {% endif %}
+                  <div class="release-surface">
+                    <button type="button" class="solo-release" data-music-album="{{ project.folder }}" aria-controls="music-player" aria-expanded="false" aria-label="Play {{ project.label }}">
+                      <span class="release-art">
+                        <img src="{{ project.cover | relative_url }}" alt="{{ project.label }} album cover" loading="lazy">
+                      </span>
+                      <span class="release-title">{{ project.label }}</span>
+                    </button>
+                    {% if project.url and project.url != '' %}
+                    <a class="release-link" href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.label | escape }} on NetEase (opens in a new tab)">NetEase ↗</a>
+                    {% endif %}
+                  </div>
                 </div>
                 {% endfor %}
               </div>
@@ -2363,90 +2376,40 @@
 
       (function initClipLists() {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var scrollToken = 0;
-        var clipMs = 620;
-        var expandNudge = 96;
-        // Same curve as .news-earlier { transition: grid-template-rows 0.62s cubic-bezier(0.22, 1, 0.36, 1) }
-        function bezier(x1, y1, x2, y2) {
-          function sample(t, a, b) {
-            return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
-          }
-          function slope(t, a, b) {
-            return 3 * (1 - 3 * b + 3 * a) * t * t + 2 * (3 * b - 6 * a) * t + 3 * a;
-          }
-          return function (x) {
-            if (x <= 0) return 0;
-            if (x >= 1) return 1;
-            var t = x;
-            for (var i = 0; i < 8; i++) {
-              var dx = sample(t, x1, x2) - x;
-              if (Math.abs(dx) < 1e-5) break;
-              var d = slope(t, x1, x2);
-              if (Math.abs(d) < 1e-6) break;
-              t -= dx / d;
-            }
-            return sample(t, y1, y2);
-          };
-        }
-        var easeClip = bezier(0.22, 1, 0.36, 1);
+        var frame;
+        var root = document.documentElement;
 
-        function animateScroll(target) {
-          var token = ++scrollToken;
-          var root = document.documentElement;
-          var start = window.scrollY;
-          var goal = Math.max(0, target);
-          root.classList.add('clip-scroll');
-          root.style.scrollBehavior = 'auto';
-          function jump(y) {
-            window.scrollTo(0, y);
-          }
-          if (reduce.matches || Math.abs(goal - start) < 1) {
-            jump(goal);
-            root.style.scrollBehavior = '';
-            root.classList.remove('clip-scroll');
-            return;
-          }
-          var t0 = performance.now();
-          function frame(now) {
-            if (token !== scrollToken) return;
-            var p = Math.min(1, (now - t0) / clipMs);
-            var max = Math.max(0, root.scrollHeight - window.innerHeight);
-            var y = start + (goal - start) * easeClip(p);
-            jump(Math.max(0, Math.min(max, y)));
-            if (p < 1) requestAnimationFrame(frame);
-            else {
-              var endMax = Math.max(0, root.scrollHeight - window.innerHeight);
-              jump(Math.max(0, Math.min(endMax, goal)));
-              root.style.scrollBehavior = '';
-              root.classList.remove('clip-scroll');
-            }
-          }
-          requestAnimationFrame(frame);
-        }
-
-        function bind(listId, btnId, earlierId, sectionId) {
-          var list = document.getElementById(listId);
-          var btn = document.getElementById(btnId);
-          var earlier = document.getElementById(earlierId);
-          var section = document.getElementById(sectionId);
-          if (!list || !btn) return;
+        document.querySelectorAll('.news-more[aria-controls]').forEach(function (btn) {
+          var earlier = document.getElementById(btn.getAttribute('aria-controls'));
+          var list = earlier.closest('.news-list');
           btn.addEventListener('click', function () {
-            document.documentElement.classList.add('clip-scroll');
+            cancelAnimationFrame(frame);
+            var height = Math.round(earlier.getBoundingClientRect().height);
+            root.classList.add('clip-scroll');
             var open = !list.classList.toggle('is-clipped');
-            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-expanded', String(open));
             btn.setAttribute('aria-label', open ? 'Show less' : 'Show earlier');
-            if (earlier) earlier.inert = !open;
-            if (!open && section) {
-              var offset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-              animateScroll(section.getBoundingClientRect().top + window.scrollY - offset);
+            earlier.inert = !open;
+            if (open) {
+              window.scrollBy({ top: 96, behavior: reduce.matches ? 'instant' : 'smooth' });
             } else {
-              animateScroll(window.scrollY + expandNudge);
+              // A quick second click can arrive while the expansion scroll is still running.
+              window.scrollTo({ top: window.scrollY, behavior: 'instant' });
             }
-          });
-        }
 
-        bind('newsList', 'newsMore', 'newsEarlier', 'news');
-        bind('awardsList', 'awardsMore', 'awardsEarlier', 'awards');
+            function followList() {
+              var nextHeight = Math.round(earlier.getBoundingClientRect().height);
+              if (!open && nextHeight !== height) {
+                // Keep the button under the pointer as rows above it disappear.
+                window.scrollBy({ top: nextHeight - height, behavior: 'instant' });
+              }
+              height = nextHeight;
+              if (earlier.getAnimations().length) frame = requestAnimationFrame(followList);
+              else root.classList.remove('clip-scroll');
+            }
+            followList();
+          });
+        });
       })();
 
       (function initNewsBursts() {
@@ -3184,9 +3147,9 @@
       // Desktop: soft silver reflection and small perspective response follow the pointer.
       (function () {
         var motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-        document.querySelectorAll('.band-card, .solo-release').forEach(function (card) {
+        document.querySelectorAll('.band-card, .solo-release-item').forEach(function (card) {
           var frame = 0;
-          var release = card.classList.contains('solo-release');
+          var release = card.classList.contains('solo-release-item');
           function reset() {
             cancelAnimationFrame(frame);
             frame = 0;
