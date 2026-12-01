@@ -36,7 +36,7 @@
     <main><article>
       {% if page.background_authors %}{% include paper-author-gas.html authors=page.authors %}{% endif %}
       <header class="paper-header">
-        <p class="imprint">{{ page.venue | escape }}{% assign year = page.publication_date | split: '/' | first %}{% unless page.venue contains year %} <span>·</span> {{ year }}{% endunless %}</p>
+        <p class="imprint">{% include paper-venue.html paper=page with_year=true %}</p>
         <h1 class="paper-heading">{{ page.title | escape }}</h1>
         {% if page.background_authors %}
         <p class="authors author-gas-note">{% include paper-authors.html paper=page %}</p>
@@ -118,20 +118,11 @@
         </section>
         <aside aria-label="Publication details">
           <h2>Publication</h2>
-          <p class="venue">{{ page.journal_title | default: page.conference_title | default: page.venue | escape }}</p>
+          <p class="venue">{% include paper-venue.html paper=page %}</p>
+          {% assign year = page.publication_date | append: '' | slice: 0, 4 %}
           <p class="citation">{{ year }}{% if page.volume %} · Vol. {{ page.volume }}{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.firstpage %} · pp. {{ page.firstpage }}–{{ page.lastpage }}{% endif %}{% if page.article_number %} · Article {{ page.article_number }}{% endif %}</p>
           <div class="resources">
-            {% assign pdf_link = page.pdf_url | default: page.pdf_path %}
-            {% if pdf_link %}
-            <a href="{{ pdf_link | relative_url | escape }}">PDF</a>
-            <a href="{{ page.paper_url | escape }}">Paper</a>
-            {% elsif page.arxiv_id %}
-            <a href="https://arxiv.org/pdf/{{ page.arxiv_id | escape }}">PDF</a>
-            {% elsif page.reading_url contains '/pdf' %}
-            <a href="{{ page.reading_url | escape }}">PDF</a>
-            {% else %}
-            <a href="{{ page.paper_url | escape }}">Paper</a>
-            {% endif %}
+            {% include paper-link.html paper=page %}
             {% if page.code_url %}<a href="{{ page.code_url | escape }}">Code</a>{% endif %}
           </div>
         </aside>

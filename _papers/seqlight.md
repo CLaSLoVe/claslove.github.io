@@ -7,7 +7,7 @@ feature_alt: >-
   A music encoder and light-distribution decoder feed a sequence of goal-conditioned decisions about individual stage lights.
 feature_caption: >-
   Figure 1. SeqLight predicts the overall lighting distribution for each music frame, then assigns colors and intensities to individual lights.
-venue: NeurIPS 2026
+venue: NeurIPS
 level: normal
 authors:
 - Zijian Zhao

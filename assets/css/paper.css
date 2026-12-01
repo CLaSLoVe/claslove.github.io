@@ -116,12 +116,12 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 }
 .paper-header { padding: clamp(1.45rem, 4vw, 3.3rem) 0 clamp(1.3rem, 3vw, 2.25rem); }
 p, h1, h2, figure { margin: 0; }
-.imprint, aside h2 {
+.imprint { font: 600 .85rem/1.5 var(--sans); }
+aside h2 {
   font: 600 .72rem/1.5 var(--sans);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.imprint span { margin-inline: .35em; }
 h1 {
   width: fit-content;
   max-width: 32ch;

@@ -2,7 +2,7 @@
 title: >-
   A Novel Method With Encoder-Decoder for Cross-Sensor Adaptation in Surface Shape Sensing With
   Sparse Strain Sensors
-venue: IEEE RA-L
+venue: RA-L
 feature_image: images/research/cross-sensor-adaptation.webp
 feature_width: 1996
 feature_height: 1530

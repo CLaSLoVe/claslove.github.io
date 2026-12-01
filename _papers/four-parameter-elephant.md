@@ -9,7 +9,8 @@ feature_alt: >-
 feature_caption: >-
   Figure 3. The fitted curve follows the sampled outline of an elephant. The drawing on the
   right shows how the same curve traces the ears and trunk. Elephant illustration by Jianyong Jin.
-venue: SIGBOVIK 2026
+venue: SIGBOVIK
+venue_name: Conference of the ACH Special Interest Group on Harry Q. Bovik
 level: normal
 authors:
 - Dian Jin

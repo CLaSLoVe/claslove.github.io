@@ -2,7 +2,7 @@
 title: >-
   To Discover Novice Expert Paradigm: Sequence-Based Time-Domain and Graph-Based Frequency-Domain
   Analysis Method of Eye Movement
-venue: HCII 2022
+venue: HCII
 level: normal
 authors:
 - Dian Jin

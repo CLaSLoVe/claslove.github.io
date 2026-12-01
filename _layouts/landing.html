@@ -53,7 +53,7 @@
         --reading-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         
         /* Layout */
-        --sidebar-width: 280px;
+        --sidebar-width: 226px;
         --content-padding: clamp(2.25rem, 4.5vw, 4rem);
         --timeline-date-width: 160px;
       }
@@ -61,7 +61,7 @@
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html:focus-within { scroll-behavior: smooth; }
       html.restoring-papers { scroll-behavior: auto; }
-      .restoring-papers :is(.pub-group, .pub-group-inner, .pub-filter-glider, .pub-card) {
+      .restoring-papers :is(.sort-thumb, .pub-filter-glider, .pub-card) {
         transition: none !important;
         animation: none !important;
       }
@@ -70,8 +70,8 @@
         background-color: var(--bg);
         color: var(--fg);
         font-family: var(--serif-font);
-        font-size: 1.125rem; /* 18px */
-        line-height: 1.7;
+        font-size: 1rem;
+        line-height: 1.5;
         -webkit-font-smoothing: antialiased;
         position: relative;
         isolation: isolate;
@@ -187,12 +187,13 @@
 
       /* --- Sidebar --- */
       .sidebar {
+        --portrait-base: 84px;
         width: var(--sidebar-width);
         height: 100vh;
         height: 100dvh;
         position: sticky;
         top: 0;
-        padding: 2.5rem 1.75rem;
+        padding: 2rem 1.35rem;
         border-right: 1px solid var(--border-light);
         display: flex; flex-direction: column; justify-content: flex-start;
         /* Opaque enough to skip backdrop-filter (major scroll cost over animated mesh) */
@@ -208,14 +209,14 @@
       /* Keep the portrait's scroll runway stable while it shrinks in place. */
       @media (min-width: 901px) {
         .brand-avatar-slot {
-          height: var(--portrait-space, calc(112px + 1.15rem));
+          height: calc(var(--portrait-base) + 0.7rem);
         }
         .brand-avatar-slot > .brand-avatar,
         .brand-avatar-slot > .brand-avatar-btn {
           position: sticky;
           top: 0;
-          width: var(--portrait-size, 112px);
-          height: var(--portrait-size, 112px);
+          width: var(--portrait-size, var(--portrait-base));
+          height: var(--portrait-size, var(--portrait-base));
           margin-bottom: 0;
           opacity: var(--portrait-opacity, 1);
           visibility: var(--portrait-visibility, visible);
@@ -304,7 +305,7 @@
         opacity: 0;
       }
       .brand h1 {
-        font-family: var(--sans-font); font-weight: 800; font-size: 2.25rem;
+        font-family: var(--sans-font); font-weight: 800; font-size: 1.75rem;
         line-height: 1; letter-spacing: -0.04em; margin-bottom: 0.55rem;
         color: var(--fg);
       }
@@ -461,7 +462,7 @@
       }
 
       .contact-info {
-        margin-top: 1.75rem;
+        margin-top: 0.9rem;
         font-family: var(--mono-font);
         font-size: 0.8rem;
         display: flex;
@@ -472,8 +473,8 @@
       .contact-links {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.65rem 1rem;
-        margin-top: 1.25rem;
+        gap: 0.35rem 0.65rem;
+        margin-top: clamp(0.45rem, calc(20vh - 5rem), 7rem);
       }
       .contact-link {
         border-bottom: 1px solid transparent;
@@ -486,12 +487,12 @@
       /* --- Main Content --- */
       .main-content {
         flex-grow: 1;
-        padding: 3rem var(--content-padding) 5rem;
+        padding: 2rem var(--content-padding) 4rem;
         min-width: 0;
         background: rgba(255, 255, 255, 0.94);
       }
 
-      section { margin-bottom: 4.5rem; scroll-margin-top: 100px; }
+      section { margin-bottom: 2.25rem; scroll-margin-top: 2rem; }
 
       /* Pause heavy ambient motion while scrolling — keeps idle look, frees compositor */
       body.is-scrolling .mesh-layer,
@@ -504,11 +505,11 @@
       /* Section Headers */
       .section-header {
         border-top: 1px solid var(--border-med);
-        padding-top: 1rem;
-        margin-bottom: 2rem;
+        padding-top: 0.75rem;
+        margin-bottom: 0.9rem;
         font-family: var(--sans-font);
         font-weight: 700;
-        font-size: 1.6rem;
+        font-size: 1.25rem;
         color: var(--fg);
         display: flex;
         align-items: center;
@@ -521,33 +522,19 @@
         font-weight: 500; margin-top: 4px;
       }
 
-      #publications .section-header {
-        margin-bottom: 2rem;
-      }
-
       /* --- 1. About / Intro --- */
       .intro-container {
-        max-width: 900px;
-        margin-bottom: 3.5rem;
+        margin-bottom: 1.75rem;
       }
 
-      /* First paragraph: lead-in style */
-      .intro-lead {
-        font-family: var(--sans-font); /* Modern sans-serif for emphasis */
-        font-size: 1.5rem;             /* Larger size for lead paragraph */
-        font-weight: 500;              /* Medium weight for stability */
-        line-height: 1.5;
-        color: var(--fg);              /* Use main foreground color */
-        margin-bottom: 2rem;           /* More spacing from following text */
-      }
-
-      /* Subsequent paragraphs: serif body text for readability */
-      .intro-text p:not(.intro-lead) {
-        font-family: var(--serif-font);
-        font-size: 1.3125rem;
+      .intro-text {
+        font-family: var(--reading-font);
+        font-size: 1rem;
         line-height: 1.6;
-        color: #444;
-        margin-bottom: 1.2rem;
+      }
+      .intro-text p + p { margin-top: 0.65rem; }
+      @media (min-width: 901px) {
+        .intro-sentence { display: inline-block; max-width: 100%; }
       }
 
       /* Emphasis inside intro paragraphs */
@@ -609,7 +596,7 @@
 
       .timeline-block {
         position: relative;
-        margin-bottom: 2.5rem;
+        margin-bottom: 1rem;
       }
       .timeline-block:last-child { margin-bottom: 0; }
 
@@ -617,7 +604,7 @@
         position: absolute;
         left: calc(-1 * var(--timeline-date-width));
         width: var(--timeline-date-width);
-        padding-right: 2rem;
+        padding-right: 1.25rem;
         text-align: right;
         font-family: var(--mono-font);
         font-size: 0.8rem;
@@ -748,11 +735,11 @@
       }
 
       .timeline-content {
-        padding-left: 2rem;
+        padding-left: 1.25rem;
       }
       .timeline-content h3 {
         font-family: var(--sans-font);
-        font-size: 1.1rem;
+        font-size: 1rem;
         font-weight: 600;
         margin-bottom: 0.25rem;
         line-height: 1.3;
@@ -762,7 +749,7 @@
         font-size: 0.8rem;
         color: var(--accent);
         display: block;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.15rem;
         letter-spacing: -0.02em;
       }
       .timeline-desc {
@@ -775,10 +762,11 @@
         border-left: 2px solid var(--border-light);
       }
       .news-item { 
-        display: flex; 
-        gap: 0.75rem; 
+        display: grid;
+        grid-template-columns: var(--date-column, 7rem) minmax(0, 1fr);
+        gap: 0.75rem;
         margin-bottom: 0; 
-        padding: 1rem 0 1rem 1.5rem;
+        padding: 0.35rem 0 0.35rem 0.75rem;
         align-items: baseline; 
         border-left: 2px solid transparent;
         margin-left: -2px; /* Overlay the border */
@@ -813,11 +801,12 @@
       }
       .news-date { 
         font-family: var(--mono-font); font-size: 0.8rem; color: var(--subtext); 
-        white-space: nowrap; min-width: 72px;
+        white-space: nowrap;
         position: relative;
         z-index: 1;
       }
-      .news-text { font-size: 1.1875rem; line-height: 1.5; position: relative; z-index: 1; }
+      #news, #awards { --date-column: 4rem; }
+      .news-text { font-size: 1rem; line-height: 1.45; position: relative; z-index: 1; }
       .news-earlier {
         display: grid;
         grid-template-rows: 1fr;
@@ -903,14 +892,18 @@
 
       /* --- Publications --- */
       .pub-category {
-        font-family: var(--sans-font); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-        margin: 2.25rem 0 1.25rem 0; color: var(--subtext); display: flex; align-items: center; gap: 12px;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin: 1.5rem 0 0.15rem;
+        font: 600 1.05rem/1.4 var(--reading-font);
+        color: var(--fg);
       }
-      .pub-category::before { content:''; display:block; width:12px; height:2px; background:var(--accent); }
+      .pub-category::after { content: ''; flex: 1; height: 1px; background: var(--border-med); }
 
       /* Quiet text tabs with a sliding selection underline. */
       .pub-filter-wrap {
-        margin: -1rem 0 0.65rem;
+        margin: -0.45rem 0 0;
         overflow-x: auto;
         scrollbar-width: thin;
         -webkit-overflow-scrolling: touch;
@@ -945,7 +938,7 @@
         border: none;
         background: transparent;
         cursor: pointer;
-        font: 400 0.75rem/1.4 var(--mono-font);
+        font: 400 0.875rem/1.4 var(--reading-font);
         letter-spacing: 0;
         color: #85858c;
         min-width: 44px;
@@ -964,76 +957,75 @@
       .pub-filter-btn.is-active { color: var(--fg); }
       .pub-filter-letter { display: inline-block; white-space: pre; pointer-events: none; }
 
-      .pub-groups {
+      .pub-sort {
         position: relative;
+        isolation: isolate;
+        display: inline-grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: center;
+        margin-left: auto;
+        padding: 3px;
+        border: 1px solid #dce0e7;
+        border-radius: 999px;
+        background: #f1f3f6;
+        font: 550 0.875rem/1.2 var(--reading-font);
+        letter-spacing: normal;
       }
-      /* Tighter gap below filter: first category heading needs less top margin */
-      #publications .pub-group:first-child .pub-category {
-        margin-top: 1rem;
+      .pub-sort[hidden] { display: none; }
+      .pub-sort input {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        clip-path: inset(50%);
       }
-      #pub-groups[data-pub-filter="Olfactory"] .pub-group[data-pub-cat="Olfactory"] .pub-category,
-      #pub-groups[data-pub-filter="AI4Sci"] .pub-group[data-pub-cat="AI4Sci"] .pub-category,
-      #pub-groups[data-pub-filter="Creative"] .pub-group[data-pub-cat="Creative"] .pub-category,
-      #pub-groups[data-pub-filter="HCI"] .pub-group[data-pub-cat="HCI"] .pub-category,
-      #pub-groups[data-pub-filter="MISC"] .pub-group[data-pub-cat="MISC"] .pub-category {
-        margin-top: 1rem;
+      .pub-sort label {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: inherit;
+        cursor: pointer;
+        color: #616976;
+        transition: color 220ms ease, transform 260ms ease;
       }
-      .pub-groups--boot .pub-group:not(.pub-group--hide) .pub-card {
-        animation: none !important;
+      .pub-sort label:active { transform: scale(.96); }
+      .pub-sort input:checked + label { color: var(--accent); }
+      .pub-sort input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .sort-thumb {
+        position: absolute;
+        z-index: -1;
+        inset: 3px auto 3px 3px;
+        width: calc(50% - 3px);
+        background: #fff;
+        border-radius: inherit;
+        box-shadow: 0 1px 4px #25355225, inset 0 0 0 1px #ffffffcc;
+        transition: transform 440ms cubic-bezier(.22, 1.18, .32, 1);
       }
-      .pub-group {
-        display: grid;
-        grid-template-rows: 1fr;
-        transition: grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .pub-group.pub-group--hide {
-        grid-template-rows: 0fr;
-        pointer-events: none;
-      }
-      .pub-group-inner {
-        overflow: hidden;
-        min-height: 0;
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        transition:
-          opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .pub-group.pub-group--hide .pub-group-inner {
-        opacity: 0;
-        transform: translateY(-12px) scale(0.985);
-      }
-      .pub-group:not(.pub-group--hide) .pub-card {
-        animation: pubCardFilterIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(2) { animation-delay: 0.02s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(3) { animation-delay: 0.06s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(4) { animation-delay: 0.1s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(5) { animation-delay: 0.14s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(6) { animation-delay: 0.18s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(7) { animation-delay: 0.22s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(8) { animation-delay: 0.26s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(9) { animation-delay: 0.3s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(10) { animation-delay: 0.34s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(11) { animation-delay: 0.38s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(12) { animation-delay: 0.42s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(13) { animation-delay: 0.46s; }
-      .pub-group:not(.pub-group--hide) .pub-group-inner > .pub-card:nth-child(14) { animation-delay: 0.5s; }
-      @keyframes pubCardFilterIn {
-        from {
-          opacity: 0;
-          transform: translateY(16px) scale(0.99);
+      #sort-topic:checked ~ .sort-thumb { transform: translateX(100%); }
+      .pub-sort i { width: 12px; height: 12px; display: inline-block; }
+      .topic-mark { background: radial-gradient(circle, currentColor 1.6px, transparent 1.9px) 0 0 / 6px 6px; }
+      .year-mark { background: linear-gradient(currentColor 0 0) left 1px / 12px 2px,
+                              linear-gradient(currentColor 0 0) left 5px / 8px 2px,
+                              linear-gradient(currentColor 0 0) left 9px / 4px 2px; background-repeat: no-repeat; }
+      .pub-groups { container-type: inline-size; display: flow-root; overflow-anchor: none; }
+      .pub-group { display: flow-root; }
+      .pub-group[hidden], .pub-card[hidden] { display: none; }
+      .pub-group:first-child .pub-category { margin-top: 1rem; }
+      @media (prefers-reduced-motion: no-preference) {
+        .reading-enter {
+          animation: reading-enter 450ms cubic-bezier(.16,.82,.26,1) backwards;
+          animation-delay: var(--entry-delay, 0ms);
         }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
+        @keyframes reading-enter {
+          from { opacity: 0; translate: 0 6px; }
+          to { opacity: 1; translate: 0 0; }
         }
       }
 
       .pub-card {
-        border: 1px solid var(--border-light);
-        border-radius: 6px;
-        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--border-light);
         background-color: #fff;
         transition:
           border-color 0.4s ease,
@@ -1048,34 +1040,10 @@
       .pub-card:hover {
         border-color: rgba(0, 68, 204, 0.35);
         background-color: #fafcff;
-        box-shadow: 0 4px 16px rgba(0, 68, 204, 0.06);
-      }
-
-      /* High-visibility flagship entries */
-      .pub-card-highlight {
-        background-color: #fff;
-        border-color: var(--accent);
-      }
-      .pub-card-highlight:hover {
-        border-color: var(--accent);
-        background-color: #f7faff;
-        box-shadow: 0 4px 18px rgba(0, 68, 204, 0.1);
-      }
-
-      /* Less prominent styling for Arxiv-only entries */
-      .pub-card-arxiv {
-        background-color: #fff;
-        border-color: var(--border-light);
-      }
-      .pub-card-arxiv:hover {
-        border-color: var(--border-med);
-        background-color: #fcfcfc;
-        box-shadow: none;
-        transform: none;
       }
 
       .pub-header {
-        padding: 1.15rem 1.5rem;
+        padding: 0.65rem 0.25rem;
         cursor: pointer;
         position: relative;
         display: flex;
@@ -1084,22 +1052,20 @@
         z-index: 1;
       }
 
-      .pub-info { width: 100%; position: relative; z-index: 1; }
-      .pub-title { font-family: var(--reading-font); font-size: 1.375rem; font-weight: 600; margin-bottom: 0.4rem; line-height: 1.45; color: var(--fg); }
-      .pub-title-links {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        margin-left: 0.4rem;
-        vertical-align: 0.08em;
-        white-space: nowrap;
+      .pub-info { flex: 1; min-width: 0; position: relative; z-index: 1; }
+      .pub-title { font: 600 1.1rem/1.35 var(--reading-font); color: var(--fg); }
+      .pub-authors { margin: 0.18rem 0 0.12rem; font: 400 0.9375rem/1.4 var(--reading-font); color: #535860; }
+      .pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.85rem; }
+      .pub-venue { color: #575e67; font: 400 0.875rem/1.45 var(--reading-font); }
+      .pub-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.18rem 0.75rem; font: 500 0.875rem/1.45 var(--reading-font); }
+      .pub-links a { color: var(--accent); }
+      .pub-links a:hover, .pub-links a:focus-visible { text-decoration: underline; }
+      @container (min-width: 44rem) {
+        .pub-info { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; column-gap: 1.25rem; }
+        .pub-title, .pub-authors, .pub-venue { grid-column: 1; }
+        .pub-meta { display: contents; }
+        .pub-links { grid-column: 2; grid-row: 1 / 4; align-self: start; padding-top: 0.12rem; }
       }
-      .pub-title-links .text-btn {
-        padding: 1px 7px;
-        font-size: 0.8125rem;
-        line-height: 1.6;
-      }
-      .pub-authors { font-size: 1.0625rem; color: #555; margin-bottom: 0.4rem; }
 
       /* Ideal-gas author block (Every Author as Every Author) */
       .pub-card--gas .pub-authors {
@@ -1138,30 +1104,8 @@
         66%  { transform: translate3d(calc(var(--dx) * -0.7), calc(var(--dy) * 0.85), 0); }
         100% { transform: translate3d(calc(var(--dx) * 0.35), calc(var(--dy) * -0.55), 0); }
       }
-      .pub-venue-tag {
-        display: inline-block;
-        font-family: var(--mono-font);
-        font-size: 0.875rem;
-        line-height: 1.45;
-        background: #e8f1ff;  /* soft blue for normal level */
-        color: var(--accent);
-        padding: 3px 6px;
-        border-radius: 4px;
-        font-weight: 500;
-      }
-
-      .pub-venue-highlight {
-        background: var(--accent);
-        color: #fff;
-      }
-
-      .pub-venue-arxiv {
-        background: #f7f7f7;
-        color: #777;
-      }
-
       .toggle-icon {
-        width: 20px; height: 20px; flex-shrink: 0; position: relative; top: 4px;
+        width: 2rem; height: 2rem; flex-shrink: 0; position: relative;
         display: flex; align-items: center; justify-content: center;
         border: 0; background: transparent; cursor: pointer;
         z-index: 1;
@@ -1186,16 +1130,8 @@
         z-index: 1;
       }
       .pub-card.active .pub-details { border-top-color: var(--border-light); }
-      .pub-inner { padding: 1.5rem; font-size: 1.125rem; color: #444; line-height: 1.6; }
-
-      .btn-row { display: flex; gap: 0.8rem; margin-bottom: 1rem; }
-      .text-btn {
-        font-family: var(--mono-font); font-size: 0.8125rem;
-        border: 1px solid var(--border-med); padding: 4px 10px; border-radius: 4px;
-        color: #333; background-color: #fff;
-        transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-      }
-      .text-btn:hover { color: var(--accent); border-color: var(--accent); background-color: var(--accent-light); }
+      .pub-card.active .pub-inner { opacity: 1; transform: none; }
+      .pub-inner { opacity: 0; transform: translateY(-5px); transition: opacity 240ms ease, transform 340ms cubic-bezier(.2,.8,.2,1); padding: 0.85rem; font-size: 1rem; color: #444; line-height: 1.6; }
 
       /* --- Awards --- */
       /* Re-use news styling for awards */
@@ -1670,8 +1606,10 @@
           opacity: 0.35;
         }
         .pub-filter-glider,
-        .pub-group,
-        .pub-group-inner,
+        .sort-thumb,
+        .pub-sort label,
+        .pub-details,
+        .pub-inner,
         .pub-filter-btn,
         .news-earlier,
         .news-earlier .news-item,
@@ -1680,9 +1618,6 @@
         }
         .pub-groups .pub-card {
           animation: none !important;
-        }
-        .pub-group.pub-group--hide .pub-group-inner {
-          transform: none;
         }
         #education .timeline-block--current .timeline-dot {
           animation: none !important;
@@ -1720,10 +1655,10 @@
         .container { display: block; }
         .sidebar { 
           width: 100%; height: auto; position: relative; 
-          padding: 6rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border-light); 
+          padding: 5rem 1.25rem 1.25rem; border-right: none; border-bottom: 1px solid var(--border-light);
           overflow: visible;
         }
-        .main-content { --content-padding: 1.5rem; padding: 3rem 1.5rem; }
+        .main-content { --content-padding: 1.25rem; padding: 1.5rem var(--content-padding) 3rem; }
         .contents-toggle {
           display: inline-flex;
           align-items: center;
@@ -1763,9 +1698,9 @@
         .nav-item:active .nav-item__label { transform: none; color: #45454f; }
         .nav-item.active { color: #42424a; font-weight: 500; }
         .nav-item:focus-visible { border-radius: 4px; }
-        section { scroll-margin-top: 140px; }
+        section { scroll-margin-top: 76px; }
         
-        .section-header { font-size: 1.5rem; margin-bottom: 2rem; }
+        .section-header { font-size: 1.125rem; gap: 0.75rem; }
         
         /* Mobile Timeline Fix */
         .timeline-container { padding-left: 0; }
@@ -1795,52 +1730,49 @@
         }
         .pub-filter-track { gap: 4px; }
 
-        /* Slightly reduce lead size on smaller screens */
-        .intro-lead { font-size: 1.3rem; }
+        .brand { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+        .brand-avatar-slot { grid-row: 1 / span 3; }
+        .brand-avatar, .brand-avatar-btn { width: 76px; height: 76px; margin: 0; }
+        .brand h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+        .brand-role { margin-bottom: 0.25rem; }
+        .contact-info { margin-top: 0.75rem; }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.15rem; }
       }
 
-      /* Research-led presentation: readable evidence, restrained framing. */
       .brand-role { font-family: var(--reading-font); color: #444; line-height: 1.5; }
       .section-header h2 { font: inherit; }
-      .research-feature { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid var(--border-med); }
+      .research-feature {
+        display: grid;
+        grid-template-columns: 10rem minmax(0, 1fr);
+        align-items: center;
+        gap: 1.25rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--border-light);
+      }
       .research-feature:first-of-type { padding-top: 0; }
-      .research-figure { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 1rem; background: #fff; border: 1px solid var(--border-light); }
-      .research-figure picture { display: block; width: 100%; min-width: 0; }
-      .research-figure img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
-      .research-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 0.65rem; font: 500 0.875rem/1.5 var(--reading-font); color: var(--accent); }
-      .research-meta span + span { color: #555; }
-      .research-copy h3 { font: 600 1.375rem/1.35 var(--reading-font); letter-spacing: -0.025em; }
-      .research-summary { margin: 0.75rem 0; font-size: 1.25rem; line-height: 1.45; }
-      .research-authors { color: #555; font-size: 1rem; line-height: 1.5; }
-      .research-links { display: flex; gap: 1.25rem; margin-top: 0.75rem; font: 500 0.875rem/1.6 var(--reading-font); }
-      .research-links a, .research-all { color: var(--accent); text-underline-offset: 4px; }
+      .research-figure { display: block; }
+      .research-figure img { display: block; width: 100%; height: 6rem; object-fit: contain; }
+      .research-copy h3 { font: 600 1.125rem/1.32 var(--reading-font); }
+      .research-summary { margin: 0.25rem 0; font-size: 1rem; line-height: 1.45; }
+      .research-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.75rem; color: var(--subtext); font: 400 0.875rem/1.5 var(--reading-font); }
+      .research-links { display: inline-flex; gap: 0.75rem; }
+      .research-links a, .research-all { color: var(--accent); text-underline-offset: 3px; }
       .research-links a:hover, .research-all:hover { text-decoration: underline; }
-      .research-all { display: inline-block; margin-top: 1.25rem; font: 500 0.95rem/1.5 var(--reading-font); }
-      .pub-title-links { margin-top: 0.35rem; }
-      .pub-header { padding: 1.35rem 1.5rem; }
-      .pub-filter-btn { font-size: 0.875rem; }
+      .research-all { display: inline-block; margin-top: 0.65rem; font: 500 0.875rem/1.5 var(--reading-font); }
       @media (min-width: 901px) {
-        .main-content { padding-left: 6rem; }
+        .main-content { padding-left: 5.75rem; }
       }
       @media (max-width: 1100px) and (min-width: 901px) {
-        :root { --sidebar-width: 250px; --content-padding: 2rem; }
-        .research-feature { grid-template-columns: 1fr; gap: 1.25rem; }
-        .research-figure img { max-height: 280px; width: auto; max-width: 100%; object-fit: contain; }
+        :root { --sidebar-width: 210px; --content-padding: 2rem; }
       }
-      @media (max-width: 900px) {
-        .sidebar { padding-bottom: 2rem; }
-        .intro-text p:not(.intro-lead) { font-size: 1.1875rem; }
-        .intro-container { margin-bottom: 2.5rem; }
-        .research-feature { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem 0; }
-        .research-figure img { max-height: 300px; width: auto; max-width: 100%; object-fit: contain; }
-        .research-copy h3, .pub-title { font-size: 1.25rem; }
-        .pub-header { padding: 1rem; }
-        .pub-inner { padding: 1rem; }
-        .section-header { gap: 0.75rem; font-size: 1.25rem; }
-        .pub-title-links { margin-left: 0; gap: 0.5rem; }
-        .pub-title-links .text-btn { padding: 5px 9px; }
-        .research-summary { font-size: 1.1875rem; }
-        section { margin-bottom: 3rem; }
+      @media (max-width: 600px) {
+        #publications .section-header { flex-wrap: wrap; row-gap: 0.4rem; }
+        .pub-sort label { min-height: 2rem; padding-inline: 0.5rem; }
+        .research-feature { grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+        .research-figure img { height: 3.5rem; }
+        .research-copy h3 { font-size: 1.0625rem; }
+        .pub-header { gap: 0.35rem; }
+        .toggle-icon { width: 2.75rem; height: 2.75rem; }
       }
     </style>
     <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url }}">
@@ -1906,7 +1838,7 @@
             <img class="brand-avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }}" draggable="false">
             {% endif %}
             </div>
-            <h1>{{ site.author.name | replace: ' ', '<br>' }}</h1>
+            <h1>{{ site.author.name | escape }}</h1>
             {% if site.author.role or site.author.affiliation %}
             <p class="brand-role">
               {% if site.author.role %}<span>{{ site.author.role }}</span>{% endif %}
@@ -1952,11 +1884,7 @@
         <div class="intro-container">
           <div class="intro-text">
             {% for p in home.about.paragraphs %}
-              {% if forloop.first %}
-                <p class="intro-lead">{{ p }}</p>
-              {% else %}
-                <p>{{ p }}</p>
-              {% endif %}
+              <p>{{ p }}</p>
             {% endfor %}
           </div>
         </div>
@@ -1976,13 +1904,14 @@
               </picture>
             </a>
             <div class="research-copy">
-              <div class="research-meta"><span>{{ pub.feature_topic }}</span><span>{{ pub.venue }}</span></div>
               <h3><a href="{{ pub.url | relative_url }}">{{ pub.title | escape }}</a></h3>
               <p class="research-summary">{{ pub.contribution }}</p>
-              <p class="research-authors">{% include paper-authors.html paper=pub %}</p>
-              <div class="research-links">
-                <a href="{{ pub.reading_url | default: pub.paper_url | escape }}" target="_blank" rel="noopener">Paper ↗</a>
-                {% if pub.code_url and pub.code_url != "" %}<a href="{{ pub.code_url }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+              <div class="research-meta">
+                <span>{{ pub.feature_topic }} · {% include paper-venue.html paper=pub with_year=true %}</span>
+                <span class="research-links">
+                  {% include paper-link.html paper=pub home=true %}
+                  {% if pub.code_url and pub.code_url != "" %}<a href="{{ pub.code_url | escape }}" target="_blank" rel="noopener">Code</a>{% endif %}
+                </span>
               </div>
             </div>
           </article>
@@ -2030,7 +1959,14 @@
         <section id="publications">
           <div class="section-header">
             <span class="section-num">03</span>
-            <span>Publications</span>
+            <h2>Publications</h2>
+            <div class="pub-sort" role="radiogroup" aria-label="Group publications by" hidden>
+              <input type="radio" name="pub-sort" id="sort-year" value="year" aria-controls="pub-groups" checked>
+              <label for="sort-year"><i class="year-mark" aria-hidden="true"></i>Year</label>
+              <input type="radio" name="pub-sort" id="sort-topic" value="topic" aria-controls="pub-groups">
+              <label for="sort-topic"><i class="topic-mark" aria-hidden="true"></i>Topic</label>
+              <span class="sort-thumb" aria-hidden="true"></span>
+            </div>
           </div>
 
           {% assign pub_groups = site.papers | sort: "order" | group_by: "topic" %}
@@ -2075,157 +2011,41 @@
             </div>
           </div>
 
-          <div class="pub-groups pub-groups--boot" id="pub-groups" data-pub-filter="all" role="region" aria-label="Publications">
-
-          {% for cat in cat_order %}
-            {% for g in pub_groups %}
-              {% if g.name == cat %}
-                <div class="pub-group" data-pub-cat="{{ cat }}">
-                <div class="pub-group-inner">
-                <div class="pub-category">
-                  {% if cat == "Olfactory" %}
-                    Digital Olfaction
-                  {% elsif cat == "AI4Sci" %}
-                    AI for Science
-                  {% elsif cat == "HCI" %}
-                    Human–Computer Interaction
-                  {% elsif cat == "Creative" %}
-                    Creative AI
-                  {% elsif cat == "MISC" %}
-                    Curious &amp; Fun Research
-                  {% else %}
-                    {{ cat }}
-                  {% endif %}
-                </div>
-
-                {%- comment -%} First render high-level publications in this category {%- endcomment -%}
-                {% for pub in g.items %}
-                {% assign level = pub.level | default: 'normal' %}
-                {% assign venue_lc = pub.venue | downcase %}
-                {% if level == 'normal' and venue_lc contains 'arxiv' %}
-                  {% assign level = 'low' %}
-                {% endif %}
-                {% if level == 'high' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
-                  <div class="pub-header" onclick="togglePub(this)">
-                    <div class="pub-info">
-                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
-                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
-                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
-                        {% assign code = pub.code_url | default: "" %}
-                        {% assign project = pub.project_url | default: "" %}
-                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
-                        <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
-                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
-                          {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
-                          {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
-                        </span>
-                        {% endif %}
+          {% assign dated_papers = site.papers | sort: 'publication_date' | reverse %}
+          {% assign year_groups = dated_papers | group_by_exp: 'paper', 'paper.publication_date | append: "" | slice: 0, 4' %}
+          <div class="pub-groups" id="pub-groups" data-pub-sort="year" data-pub-filter="all" role="region" aria-label="Publications">
+            {% for group in year_groups %}
+              <div class="pub-group">
+                <h3 class="pub-category">{{ group.name | default: 'Undated' }}</h3>
+                {% for pub in group.items %}
+                  {% assign level = pub.level | default: 'normal' %}
+                  {% assign venue_lc = pub.venue | downcase %}
+                  {% if level == 'normal' and venue_lc contains 'arxiv' %}{% assign level = 'low' %}{% endif %}
+                  <div data-order="{{ pub.order }}" data-level="{{ level }}" data-topic="{{ pub.topic | escape }}" class="pub-card{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
+                    <div class="pub-header" onclick="togglePub(this)">
+                      <div class="pub-info">
+                        <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a></div>
+                        <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
+                        <div class="pub-meta">
+                          <span class="pub-venue">{% include paper-venue.html paper=pub with_year=true %}</span>
+                          <span class="pub-links">
+                            {% include paper-link.html paper=pub home=true card=true %}
+                            {% if pub.code_url and pub.code_url != "" %}<a href="{{ pub.code_url | escape }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Code</a>{% endif %}
+                            {% if pub.project_url and pub.project_url != "" %}<a href="{{ pub.project_url | escape }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Project Page</a>{% endif %}
+                          </span>
+                        </div>
                       </div>
-                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
-                      <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
+                      <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
                     </div>
-                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
-                  </div>
-                  <div class="pub-details" inert>
-                    <div class="pub-inner">
-                      {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
-                      {% endif %}
-                    </div>
-                  </div>
-                </div>
-                {% endif %}
-                {% endfor %}
-
-                {%- comment -%} Then render normal-level publications {%- endcomment -%}
-                {% for pub in g.items %}
-                {% assign level = pub.level | default: 'normal' %}
-                {% assign venue_lc = pub.venue | downcase %}
-                {% if level == 'normal' and venue_lc contains 'arxiv' %}
-                  {% assign level = 'low' %}
-                {% endif %}
-                {% if level == 'normal' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
-                  <div class="pub-header" onclick="togglePub(this)">
-                    <div class="pub-info">
-                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
-                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
-                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
-                        {% assign code = pub.code_url | default: "" %}
-                        {% assign project = pub.project_url | default: "" %}
-                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
-                        <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
-                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
-                          {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
-                          {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
-                        </span>
-                        {% endif %}
+                    <div class="pub-details" inert>
+                      <div class="pub-inner">
+                        {% if pub.abstract %}<p><b>Summary:</b> {{ pub.abstract | escape }}</p>{% endif %}
                       </div>
-                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
-                      <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
-                    </div>
-                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
-                  </div>
-                  <div class="pub-details" inert>
-                    <div class="pub-inner">
-                      {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
-                      {% endif %}
                     </div>
                   </div>
-                </div>
-                {% endif %}
                 {% endfor %}
-
-                {%- comment -%} Finally render low-level publications {%- endcomment -%}
-                {% for pub in g.items %}
-                {% assign level = pub.level | default: 'normal' %}
-                {% assign venue_lc = pub.venue | downcase %}
-                {% if level == 'normal' and venue_lc contains 'arxiv' %}
-                  {% assign level = 'low' %}
-                {% endif %}
-                {% if level == 'low' %}
-                <div class="pub-card{% if level == 'high' %} pub-card-highlight{% elsif level == 'low' %} pub-card-arxiv{% endif %}{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
-                  <div class="pub-header" onclick="togglePub(this)">
-                    <div class="pub-info">
-                      <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
-                        {% assign paper_link = pub.reading_url | default: pub.paper_url %}
-                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
-                        {% assign code = pub.code_url | default: "" %}
-                        {% assign project = pub.project_url | default: "" %}
-                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
-                        <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
-                          {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
-                          {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
-                          {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
-                        </span>
-                        {% endif %}
-                      </div>
-                      <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
-                      <span class="pub-venue-tag{% if level == 'high' %} pub-venue-highlight{% elsif level == 'low' %} pub-venue-arxiv{% endif %}">{{ pub.venue }}</span>
-                    </div>
-                    <button type="button" class="toggle-icon" aria-expanded="false" aria-label="Toggle summary: {{ pub.title | strip_html | escape }}"></button>
-                  </div>
-                  <div class="pub-details" inert>
-                    <div class="pub-inner">
-                      {% if pub.abstract %}
-                      <p><b>Summary:</b> {{ pub.abstract | escape }}</p>
-                      {% endif %}
-                    </div>
-                  </div>
-                </div>
-                {% endif %}
-                {% endfor %}
-                </div>
-                </div>
-              {% endif %}
+              </div>
             {% endfor %}
-          {% endfor %}
-
           </div>
         </section>
 
@@ -2397,6 +2217,7 @@
     </div>
     <div id="paper-view" hidden></div>
     {% include music-player.html %}
+    <script defer src="{{ '/assets/js/publications.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script defer src="{{ '/assets/js/music-paper-navigation.js' | relative_url }}"></script>
     <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/music-player-effects.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
@@ -2440,6 +2261,22 @@
     {% endif %}
 
     <script>
+      // Reveal each reading block once. The text is visible without JavaScript.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const reveal = new IntersectionObserver(entries => {
+          let index = 0;
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            reveal.unobserve(target);
+            if (document.documentElement.classList.contains('restoring-papers')) continue;
+            target.style.setProperty('--entry-delay', Math.min(index++, 4) * 30 + 'ms');
+            target.classList.add('reading-enter');
+            target.addEventListener('animationend', () => target.classList.remove('reading-enter'), { once: true });
+          }
+        });
+        document.querySelectorAll('.brand, .contact-info, .intro-text p, .section-header, .research-feature, .news-list > .news-item, .timeline-block, .music-card').forEach(block => reveal.observe(block));
+      }
+
       function togglePub(header) {
         const card = header.parentElement;
         const details = card.querySelector('.pub-details');
@@ -2477,174 +2314,6 @@
         });
         document.querySelectorAll('.pub-inner').forEach(inner => abstractObserver.observe(inner));
       }
-
-      (function initPubFilter() {
-        const wrap = document.getElementById('pub-filter-wrap');
-        const track = wrap && wrap.querySelector('.pub-filter-track');
-        const glider = wrap && wrap.querySelector('.pub-filter-glider');
-        const groupsRoot = document.getElementById('pub-groups');
-        if (!wrap || !track || !glider || !groupsRoot) return;
-
-        const reduceLetters = matchMedia('(prefers-reduced-motion: reduce)');
-        const letterMotions = new Set();
-        function animateLetters(btn, pressed = false) {
-          const letters = Array.from(btn.querySelectorAll('.pub-filter-letter'));
-          if (reduceLetters.matches) return;
-          if (!pressed && letters.some(letter => letter.getAnimations().some(animation => animation.playState === 'running'))) return;
-          letters.forEach((letter, index) => {
-            const start = getComputedStyle(letter).transform;
-            letter.getAnimations().forEach(animation => {
-              animation.cancel();
-              letterMotions.delete(animation);
-            });
-            const spread = pressed ? (index - (letters.length - 1) / 2) * 0.2 : 0;
-            const animation = letter.animate([
-              { transform: start },
-              { transform: 'translate(' + spread + 'px,' + (pressed ? -2.5 : -1.5) + 'px)', offset: 0.4 },
-              { transform: 'translateY(0)' }
-            ], { duration: pressed ? 420 : 320, delay: index * (pressed ? 12 : 10), fill: 'backwards', easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
-            letterMotions.add(animation);
-            animation.onfinish = () => letterMotions.delete(animation);
-          });
-        }
-        reduceLetters.addEventListener('change', () => {
-          if (!reduceLetters.matches) return;
-          letterMotions.forEach(animation => animation.cancel());
-          letterMotions.clear();
-        });
-
-        function syncGlider(btn) {
-          if (!btn) return;
-          track.style.setProperty('--glider-x', btn.offsetLeft + 'px');
-          track.style.setProperty('--glider-w', btn.offsetWidth + 'px');
-        }
-
-        function closeExpandedPubs() {
-          groupsRoot.querySelectorAll('.pub-card.active').forEach(function (card) {
-            card.classList.remove('active');
-            card.querySelector('.toggle-icon').setAttribute('aria-expanded', 'false');
-            var d = card.querySelector('.pub-details');
-            if (d) { d.style.maxHeight = null; d.inert = true; }
-          });
-        }
-
-        function setFilter(filter, btnEl) {
-          wrap.querySelectorAll('.pub-filter-btn').forEach(function (b) {
-            var on = b === btnEl;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-            b.tabIndex = on ? 0 : -1;
-          });
-          groupsRoot.dataset.pubFilter = filter;
-          groupsRoot.querySelectorAll('.pub-group').forEach(function (g) {
-            var cat = g.getAttribute('data-pub-cat');
-            var show = filter === 'all' || cat === filter;
-            g.classList.toggle('pub-group--hide', !show);
-            g.inert = !show;
-          });
-          closeExpandedPubs();
-          syncGlider(btnEl);
-        }
-
-        // A snapshot belongs to this particular homepage history entry.
-        const paperLinks = document.querySelectorAll('.pub-title > a, .research-copy h3 a, .research-figure');
-        paperLinks.forEach(link => link.addEventListener('click', event => {
-          if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-          const paperVisit = {
-            section: link.closest('section').id,
-            href: link.href,
-            figure: link.matches('.research-figure'),
-            filter: groupsRoot.dataset.pubFilter,
-            offset: link.getBoundingClientRect().top,
-            savedAt: Date.now()
-          };
-          history.replaceState({ ...history.state, paperVisit }, '');
-          history.scrollRestoration = 'manual';
-        }));
-
-        function restorePaperList() {
-          const visit = history.state?.paperVisit;
-          if (!visit) return;
-          const expired = Date.now() - visit.savedAt > 2 * 60 * 60 * 1000;
-          const root = document.documentElement;
-          root.classList.add('restoring-papers');
-          const filter = expired ? 'all' : visit.filter;
-          const button = Array.from(track.querySelectorAll('button')).find(b => b.dataset.pubFilter === filter);
-          if (button && groupsRoot.dataset.pubFilter !== filter) setFilter(filter, button);
-          const link = Array.from(paperLinks).find(a => a.href === visit.href &&
-            a.closest('section').id === visit.section && a.matches('.research-figure') === visit.figure);
-          if (expired || !link) {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-          } else {
-            link.focus({ preventScroll: true });
-            window.scrollBy({ top: link.getBoundingClientRect().top - visit.offset, behavior: 'instant' });
-          }
-        }
-
-        document.addEventListener('paper-list-return', restorePaperList);
-        const traversal = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-        if (traversal) restorePaperList();
-        window.addEventListener('pageshow', event => {
-          if (!event.persisted && !traversal) return;
-          restorePaperList();
-          // The browser applies native scroll restoration after pageshow.
-          requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
-        });
-
-        wrap.querySelectorAll('.pub-filter-btn').forEach(function (btn) {
-          btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
-          const label = btn.textContent.trim();
-          btn.setAttribute('aria-label', label);
-          btn.replaceChildren(...Array.from(label, character => {
-            const letter = document.createElement('span');
-            letter.className = 'pub-filter-letter';
-            letter.textContent = character;
-            letter.setAttribute('aria-hidden', 'true');
-            return letter;
-          }));
-          btn.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse') animateLetters(btn);
-          });
-          btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) animateLetters(btn); });
-          btn.addEventListener('click', function () {
-            document.documentElement.classList.remove('restoring-papers');
-            animateLetters(btn, true);
-            setFilter(btn.getAttribute('data-pub-filter'), btn);
-          });
-          btn.addEventListener('keydown', function (event) {
-            const buttons = Array.from(wrap.querySelectorAll('.pub-filter-btn'));
-            let next = buttons.indexOf(btn);
-            if (event.key === 'ArrowRight') next = (next + 1) % buttons.length;
-            else if (event.key === 'ArrowLeft') next = (next - 1 + buttons.length) % buttons.length;
-            else if (event.key === 'Home') next = 0;
-            else if (event.key === 'End') next = buttons.length - 1;
-            else return;
-            event.preventDefault();
-            buttons[next].focus({ preventScroll: true });
-            buttons[next].click();
-            buttons[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-          });
-        });
-
-        if (typeof ResizeObserver !== 'undefined') {
-          new ResizeObserver(function () {
-            var active = wrap.querySelector('.pub-filter-btn.is-active');
-            if (active) syncGlider(active);
-          }).observe(track);
-        }
-        window.addEventListener('resize', function () {
-          var active = wrap.querySelector('.pub-filter-btn.is-active');
-          if (active) syncGlider(active);
-        });
-
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            groupsRoot.classList.remove('pub-groups--boot');
-            var active = wrap.querySelector('.pub-filter-btn.is-active');
-            if (active) syncGlider(active);
-          });
-        });
-      })();
 
       (function initAuthorGas() {
         var cards = document.querySelectorAll('.pub-card[data-gas-authors]');
@@ -3030,9 +2699,7 @@
       let lastPortraitScale = -1;
 
       function measurePortrait() {
-        portraitRange = portraitSlot && portraitSlot.querySelector('.brand-avatar')
-          ? 112 + 1.15 * parseFloat(getComputedStyle(rootEl).fontSize)
-          : 0;
+        portraitRange = portraitSlot?.offsetHeight || 0;
       }
 
       function updateSidebarPortrait() {
@@ -3046,8 +2713,7 @@
         const scale = portraitRange ? remaining / portraitRange : 0;
         if (scale === lastPortraitScale) return;
         lastPortraitScale = scale;
-        sidebar.style.setProperty('--portrait-space', portraitRange + 'px');
-        sidebar.style.setProperty('--portrait-size', (112 * scale) + 'px');
+        sidebar.style.setProperty('--portrait-size', 'calc(var(--portrait-base) * ' + scale + ')');
         sidebar.style.setProperty('--portrait-opacity', String(scale));
         sidebar.style.setProperty('--portrait-visibility', scale > 0 ? 'visible' : 'hidden');
       }

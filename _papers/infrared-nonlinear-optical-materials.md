@@ -2,7 +2,7 @@
 title: >-
   Accelerating discovery of infrared nonlinear optical materials with large shift current via
   high-throughput screening
-venue: npj Computational Materials
+venue: npj Comput. Mater.
 feature_image: images/research/infrared-nonlinear-optical-materials.webp
 feature_width: 1750
 feature_height: 633

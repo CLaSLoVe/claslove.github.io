@@ -1,6 +1,7 @@
 ---
 title: Adaptive Visual Information Support System
-venue: IEEE CyberSciTech 2021
+venue: CyberSciTech
+venue_name: IEEE Cyber Science and Technology Congress
 level: normal
 authors:
 - Weiwei Yu

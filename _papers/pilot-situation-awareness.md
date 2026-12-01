@@ -2,7 +2,7 @@
 title: >-
   Towards pilot's situation awareness enhancement: A framework of adaptive interaction system
   and its realization
-venue: ISA Trans
+venue: ISA Trans.
 level: normal
 authors:
 - Weiwei Yu

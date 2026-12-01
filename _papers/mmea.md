@@ -9,7 +9,8 @@ feature_alt: >-
   A frozen equivariant linear layer runs alongside a trainable branch that predicts scalar gates for each tensor order.
 feature_caption: >-
   Figure 1. MMEA adapts a frozen equivariant layer by learning how much to scale each feature channel.
-venue: AAAI 2026
+venue: AAAI
+venue_name: AAAI Conference on Artificial Intelligence
 level: normal
 authors:
 - Dian Jin

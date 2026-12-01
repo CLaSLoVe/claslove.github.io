@@ -7,7 +7,8 @@ feature_alt: >-
   An image and retrieved examples feed a vision-language model. A score evaluator guides refinement, and an attention map highlights parts of the source image.
 feature_caption: >-
   Figure 1. Retrieved examples guide the model as it writes and refines music in ABC notation. An attention map and a written explanation connect the music to the image.
-venue: ICMR 2026
+venue: ICMR
+venue_name: ACM International Conference on Multimedia Retrieval
 level: normal
 authors:
 - Zijian Zhao

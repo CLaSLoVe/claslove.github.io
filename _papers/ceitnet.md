@@ -13,7 +13,7 @@ feature_caption: >-
 feature_source_url: https://github.com/CLaSLoVe/ceitnet/blob/main/net.png
 feature_width: 1773
 feature_height: 615
-venue: ICML 2026
+venue: ICML
 level: normal
 authors:
 - Dian Jin

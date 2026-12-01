@@ -1,10 +1,12 @@
 about:
   paragraphs:
-    - "I am interested in AI applications across different domains, especially how AI can work with humans to solve complex problems."
-    - "In Human–Computer Interaction (2020–), I study how human state and behavior can guide adaptive information support, helping people notice critical information and respond in time."
-    - "In AI for Science (2024–), I develop structure-aware learning methods and workflow-centric agents to make scientific modeling more efficient and computational tools easier to use."
-    - "I also engage in collaborative research on topics I find interesting."
-    - "My hobbies are composing music and working out. I am also the lead guitarist of <a class='band-name' href='https://tokamak-disruption.netlify.app/' target='_blank' rel='noopener noreferrer'>Tokamak Disruption<span class='link-mark' aria-hidden='true'>↗</span></a>, a metal band."
+    - >-
+      <span class="intro-sentence">My research spans <strong>human–computer interaction</strong> and <strong>AI for science</strong>.</span>
+      <span class="intro-sentence">I study how interfaces can help people notice critical information and respond in time.</span>
+      <span class="intro-sentence">I also develop structure-aware models and agents that make scientific tools easier to use.</span>
+    - >-
+      Outside research, I compose music, work out, and play lead guitar in the metal band
+      <a class='band-name' href='https://tokamak-disruption.netlify.app/' target='_blank' rel='noopener noreferrer'>Tokamak Disruption<span class='link-mark' aria-hidden='true'>↗</span></a>.
 
 
 news:
