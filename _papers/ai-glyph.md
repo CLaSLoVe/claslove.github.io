@@ -38,7 +38,7 @@ abstract: >-
   Wikipedia articles on wikis across off and four intensity settings, and demonstrate the
   modified lettering in a real camera photograph of a physical monitor.
 paper_url: https://doi.org/10.6084/m9.figshare.35166679.v1
-pdf_path: /papers/ai-glyph/ai-glyph.pdf
+pdf_url: https://ndownloader.figshare.com/files/72076516
 code_url: https://github.com/CLaSLoVe/AI-Glyph-Plugin
 doi: 10.6084/m9.figshare.35166679.v1
 publication_date: 2026/12/01

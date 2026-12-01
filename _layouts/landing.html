@@ -2111,11 +2111,12 @@
                     <div class="pub-info">
                       <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
                         {% assign paper_link = pub.reading_url | default: pub.paper_url %}
+                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if paper_link != "" or code != "" or project != "" %}
+                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pub.pdf_path %}<a class="text-btn" href="{{ pub.pdf_path | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
                           {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
@@ -2151,11 +2152,12 @@
                     <div class="pub-info">
                       <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
                         {% assign paper_link = pub.reading_url | default: pub.paper_url %}
+                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if paper_link != "" or code != "" or project != "" %}
+                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pub.pdf_path %}<a class="text-btn" href="{{ pub.pdf_path | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
                           {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}
@@ -2191,11 +2193,12 @@
                     <div class="pub-info">
                       <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a>
                         {% assign paper_link = pub.reading_url | default: pub.paper_url %}
+                        {% assign pdf_link = pub.pdf_url | default: pub.pdf_path %}
                         {% assign code = pub.code_url | default: "" %}
                         {% assign project = pub.project_url | default: "" %}
-                        {% if paper_link != "" or code != "" or project != "" %}
+                        {% if pdf_link or paper_link != "" or code != "" or project != "" %}
                         <span class="pub-title-links" onclick="event.stopPropagation()">
-                          {% if pub.pdf_path %}<a class="text-btn" href="{{ pub.pdf_path | relative_url }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+                          {% if pdf_link %}<a class="text-btn" href="{{ pdf_link | relative_url | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
                           {% if paper_link != "" %}<a class="text-btn" href="{{ paper_link | escape }}" target="_blank" rel="noopener">{% if paper_link contains '/pdf' %}PDF{% else %}Paper{% endif %}</a>{% endif %}
                           {% if code != "" %}<a class="text-btn" href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}
                           {% if project != "" %}<a class="text-btn" href="{{ project }}" target="_blank" rel="noopener">Project Page</a>{% endif %}

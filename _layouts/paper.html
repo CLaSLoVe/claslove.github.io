@@ -121,8 +121,9 @@
           <p class="venue">{{ page.journal_title | default: page.conference_title | default: page.venue | escape }}</p>
           <p class="citation">{{ year }}{% if page.volume %} · Vol. {{ page.volume }}{% endif %}{% if page.issue %} ({{ page.issue }}){% endif %}{% if page.firstpage %} · pp. {{ page.firstpage }}–{{ page.lastpage }}{% endif %}{% if page.article_number %} · Article {{ page.article_number }}{% endif %}</p>
           <div class="resources">
-            {% if page.pdf_path %}
-            <a href="{{ page.pdf_path | relative_url }}">PDF</a>
+            {% assign pdf_link = page.pdf_url | default: page.pdf_path %}
+            {% if pdf_link %}
+            <a href="{{ pdf_link | relative_url | escape }}">PDF</a>
             <a href="{{ page.paper_url | escape }}">Paper</a>
             {% elsif page.arxiv_id %}
             <a href="https://arxiv.org/pdf/{{ page.arxiv_id | escape }}">PDF</a>
