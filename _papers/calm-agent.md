@@ -7,6 +7,9 @@ feature_topic: Human–Computer Interaction
 feature_alt: >-
   Calm Agent architecture linking primary work, on-demand interaction, and background execution
   through a shared task
+feature_caption: >-
+  Figure 3. People can delegate a task, adjust it, or check its progress. Each interaction
+  updates the task record that the background agent uses to plan and verify its work.
 feature_width: 2006
 feature_height: 959
 venue: arXiv

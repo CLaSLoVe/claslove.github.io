@@ -1,5 +1,12 @@
 ---
 title: 'Zero-Effort Image-to-Music Generation: An Interpretable RAG-based VLM Approach'
+feature_image: images/research/zero-effort-image-to-music.webp
+feature_width: 1850
+feature_height: 679
+feature_alt: >-
+  An image and retrieved examples feed a vision-language model. A score evaluator guides refinement, and an attention map highlights parts of the source image.
+feature_caption: >-
+  Figure 1. Retrieved examples guide the model as it writes and refines music in ABC notation. An attention map and a written explanation connect the music to the image.
 venue: ICMR 2026
 level: normal
 authors:

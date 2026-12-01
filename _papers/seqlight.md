@@ -1,5 +1,12 @@
 ---
 title: 'Stage Light is Sequence²: Multi-Light Control via Imitation Learning'
+feature_image: images/research/seqlight.webp
+feature_width: 1850
+feature_height: 1130
+feature_alt: >-
+  A music encoder and light-distribution decoder feed a sequence of goal-conditioned decisions about individual stage lights.
+feature_caption: >-
+  Figure 1. SeqLight predicts the overall lighting distribution for each music frame, then assigns colors and intensities to individual lights.
 venue: NeurIPS 2026
 level: normal
 authors:

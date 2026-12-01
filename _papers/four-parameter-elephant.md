@@ -1,5 +1,14 @@
 ---
 title: Fitting an Elephant with Four non-Zero Parameters
+feature_image: images/research/four-parameter-elephant.webp
+feature_source_url: https://arxiv.org/pdf/2407.07909#page=4
+feature_width: 1396
+feature_height: 768
+feature_alt: >-
+  A polar plot of the four-parameter curve beside a front view of the elephant it outlines.
+feature_caption: >-
+  Figure 3. The fitted curve follows the sampled outline of an elephant. The drawing on the
+  right shows how the same curve traces the ears and trunk. Elephant illustration by Jianyong Jin.
 venue: SIGBOVIK 2026
 level: normal
 authors:

@@ -5,6 +5,9 @@ feature_image: images/research/olblend.png
 feature_image_webp: images/research/olblend.webp
 feature_topic: Digital Olfaction
 feature_alt: Language-guided odor mixture retrieval and prediction framework
+feature_caption: >-
+  Starting with a scent description such as “first love,” olBlend identifies desired and
+  unwanted odor notes, then ranks molecular pairs from the lab inventory.
 feature_width: 3055
 feature_height: 1960
 venue: arXiv

@@ -1,5 +1,12 @@
 ---
 title: 'Rotational Sampling: A Plug-and-Play Encoder for Rotation-Invariant 3D Molecular GNNs'
+feature_image: images/research/rotational-sampling.webp
+feature_width: 1850
+feature_height: 747
+feature_alt: >-
+  A molecular graph passes through a message-passing network while atomic coordinates pass through a 3D encoder. Both branches feed a regression head.
+feature_caption: >-
+  Figure 1. The model combines a graph representation of the molecule with the geometry learned from rotated atomic coordinates.
 venue: arXiv
 level: low
 authors:

@@ -1,5 +1,12 @@
 ---
 title: 'Automatic Stage Lighting Control: Is it a Rule-Driven Process or Generative Task?'
+feature_image: images/research/skip-bart.webp
+feature_width: 1515
+feature_height: 1500
+feature_alt: >-
+  Audio and lighting from a live video enter separate embedding layers. Skip connections link the music embeddings to the light decoder.
+feature_caption: >-
+  Figure 1. Skip-BART uses the music at each frame to predict the hue and intensity of the primary stage light.
 venue: ICLR 2026
 level: normal
 authors:

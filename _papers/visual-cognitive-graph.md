@@ -3,6 +3,16 @@ title: >-
   Towards tacit knowledge mining within context: Visual cognitive graph model and eye movement
   image interpretation
 venue: CMPB
+feature_image: images/research/visual-cognitive-graph.webp
+feature_width: 2999
+feature_height: 1810
+feature_alt: >-
+  Six gaze graphs compare a novice and an expert across three analyses of the cockpit
+  display areas they viewed during the same flight task.
+feature_caption: >-
+  Figure 17. A novice and an expert viewed the same flight scenario. Their gaze graphs
+  show how the importance of each display and its links to other displays differ.
+feature_source_url: https://ars.els-cdn.com/content/image/1-s2.0-S0169260722004886-gr17_lrg.jpg
 level: normal
 authors:
 - Weiwei Yu

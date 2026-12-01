@@ -3,6 +3,16 @@ title: >-
   Mining attention distribution paradigm: Discover gaze patterns and their association rules behind
   the visual image
 venue: CMPB
+feature_image: images/research/mining-attention-distribution.webp
+feature_width: 3167
+feature_height: 1515
+feature_alt: >-
+  Color-coded gaze sequences across trials, with two recurring patterns linked to the
+  cockpit displays visited at each step.
+feature_caption: >-
+  Figure 2. Two recurring gaze patterns show how operators shift attention between the
+  scene ahead, the camera view and the instrument displays.
+feature_source_url: https://ars.els-cdn.com/content/image/1-s2.0-S0169260722007118-gr2_lrg.jpg
 level: normal
 authors:
 - Weiwei Yu

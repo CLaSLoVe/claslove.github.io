@@ -1,5 +1,15 @@
 ---
 title: Some Thoughts on Symbolic Transfer Entropy
+feature_image: images/research/symbolic-transfer-entropy.webp
+feature_source_url: https://arxiv.org/pdf/2409.14745#page=3
+feature_width: 1492
+feature_height: 640
+feature_alt: >-
+  Three plots overlay the same time series with its digitized values using four, five, and
+  six bins.
+feature_caption: >-
+  Figure 2. Binning assigns each observation to a discrete level. The three panels show how
+  the same time series changes with four, five, and six bins.
 venue: arXiv
 level: low
 authors:

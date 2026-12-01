@@ -3,6 +3,16 @@ title: >-
   A Novel Method With Encoder-Decoder for Cross-Sensor Adaptation in Surface Shape Sensing With
   Sparse Strain Sensors
 venue: IEEE RA-L
+feature_image: images/research/cross-sensor-adaptation.webp
+feature_width: 1996
+feature_height: 1530
+feature_alt: >-
+  Four surface shapes reconstructed from sensor array b, with pointwise errors and mean
+  distance errors before and after fine-tuning.
+feature_caption: >-
+  Figure 5. Adapting the model to sensor array b reduces the mean distance error for each
+  of the four shapes shown.
+feature_source_url: https://arxiv.org/pdf/2606.05903#page=6
 level: normal
 authors:
 - Shuo Wang

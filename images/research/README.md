@@ -1,14 +1,12 @@
 # Research figures
 
-Figures are displayed unchanged with links to their associated papers.
+Each paper’s record in `_papers/` specifies its image, dimensions, alt text and
+caption. Published figure numbers refer to the version used. When a figure has
+a separate source or license link, the paper page displays it below the image.
 
-- `olblend.png`: existing author-provided `olBlend.png` from the olBlend manuscript's `submission-no-human-2026-10-06/figures` directory.
-- `ceitnet.png`: https://raw.githubusercontent.com/CLaSLoVe/ceitnet/main/net.png
-- `calm-agent.png`: Figure 3 of Calm Agent (`conceptual_architecture.pdf`), the shared task representation connecting interaction and execution.
-
-Feature order, image descriptions, and dimensions are defined on the corresponding publication records in `_data/home.yml`.
-
-Matching `.webp` files are lossless copies at the original dimensions. The page
-prefers these smaller assets through `<picture>`, with the original PNGs as a
-fallback. After replacing a PNG, regenerate its WebP and verify decoded RGBA
-pixels match before updating the site.
+- The three-panel comparison for *Every Author as Every Author* was supplied
+  directly by the author. The WebP preserves the supplied JPEG’s decoded pixels.
+- The three papers on the homepage’s Selected Research list also keep their
+  original PNGs. Their matching WebP files are lossless at the original size.
+  olBlend uses the author’s manuscript artwork, CEITNet uses the architecture
+  diagram from the authors’ code repository, and Calm Agent uses Figure 3.

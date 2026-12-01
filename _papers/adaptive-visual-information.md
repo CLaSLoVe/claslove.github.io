@@ -34,5 +34,12 @@ conference_title: >-
 firstpage: '468'
 lastpage: '474'
 reading_url: https://doi.org/10.1109/DASC-PICom-CBDCom-CyberSciTech52372.2021.00084
+feature_image: images/research/adaptive-visual-information.webp
+feature_width: 1351
+feature_height: 880
+feature_alt: >-
+  Flowchart of the offline process for learning from expert gaze and the online process for generating display alerts.
+feature_caption: >-
+  Figure 1. The system combines relationships learned from expert eye movements with live flight and gaze data to decide which information to bring to the pilot’s attention.
 topic: HCI
 ---

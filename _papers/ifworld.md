@@ -1,5 +1,13 @@
 ---
 title: 'IfWorld: A Multi-Agent Framework for Cross-Disciplinary Counterfactual Scenario Reasoning'
+feature_image: images/research/ifworld.webp
+feature_source_url: https://zijianzhao.netlify.app/publication/ifworld/
+feature_width: 1061
+feature_height: 270
+feature_alt: >-
+  Three stages turn a vague proposition into a structured scenario, pass it between expert and critique agents, and produce a report.
+feature_caption: >-
+  IfWorld turns a what-if question into a scenario, asks domain experts to resolve disagreements, and assembles their conclusions into a report.
 venue: Preprint
 level: low
 authors:

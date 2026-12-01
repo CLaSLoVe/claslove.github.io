@@ -2,6 +2,13 @@
 title: >-
   Magnitude-Modulated Equivariant Adapter for Parameter-Efficient Fine-Tuning of Equivariant Graph
   Neural Networks
+feature_image: images/research/mmea.webp
+feature_width: 1471
+feature_height: 1500
+feature_alt: >-
+  A frozen equivariant linear layer runs alongside a trainable branch that predicts scalar gates for each tensor order.
+feature_caption: >-
+  Figure 1. MMEA adapts a frozen equivariant layer by learning how much to scale each feature channel.
 venue: AAAI 2026
 level: normal
 authors:

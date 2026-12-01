@@ -37,5 +37,12 @@ volume: '132'
 firstpage: '109'
 lastpage: '119'
 issn: '0019-0578'
+feature_image: images/research/pilot-situation-awareness.webp
+feature_width: 1936
+feature_height: 452
+feature_alt: >-
+  Three simulated cockpit views show a prompt, information linking related readings, and a highlighted instrument reading.
+feature_caption: >-
+  Figure 17. The simulated cockpit shows three ways to draw the pilot’s attention to information: a prompt, a link between related readings, and a highlighted reading.
 topic: HCI
 ---

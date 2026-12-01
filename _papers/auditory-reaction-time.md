@@ -39,5 +39,15 @@ volume: '2022'
 issn: 1748-6718
 firstpage: '1'
 lastpage: '12'
+feature_image: images/research/auditory-reaction-time.webp
+feature_license: CC BY 4.0
+feature_license_url: https://creativecommons.org/licenses/by/4.0/
+feature_source_url: https://doi.org/10.1155/2022/4661156
+feature_width: 1682
+feature_height: 915
+feature_alt: >-
+  Two flight console layouts with gaze points overlaid and the speed and altitude indicators marked.
+feature_caption: >-
+  Figure 4. Eye movements over the redesigned console (left) and the earlier console (right). The speed and altitude indicators sit in different parts of the two displays.
 topic: HCI
 ---

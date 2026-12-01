@@ -30,5 +30,12 @@ issn: 0302-9743
 firstpage: '244'
 lastpage: '256'
 isbn: 978-3-031-17615-9
+feature_image: images/research/novice-expert-paradigm.webp
+feature_width: 1359
+feature_height: 1992
+feature_alt: >-
+  Three pairs of graphs compare novice and expert gaze during a climb, using counts, centrality measures and random walks.
+feature_caption: >-
+  Figure 4. Novice (left) and expert (right) gaze during a climb. The three rows show how the same areas of interest are connected under different graph measures.
 topic: HCI
 ---

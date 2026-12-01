@@ -3,6 +3,18 @@ title: >-
   Accelerating discovery of infrared nonlinear optical materials with large shift current via
   high-throughput screening
 venue: npj Computational Materials
+feature_image: images/research/infrared-nonlinear-optical-materials.webp
+feature_width: 1750
+feature_height: 633
+feature_alt: >-
+  A funnel narrows 154,879 Materials Project entries to 32 candidates. A periodic table
+  shows how often each element occurs in the 2,519 compounds evaluated for shift current.
+feature_caption: >-
+  Figure 2. Screening the Materials Project database identified 32 compounds with a
+  calculated shift current response of at least 100 μA/V².
+feature_license: CC BY-NC-ND 4.0
+feature_license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+feature_source_url: https://www.nature.com/articles/s41524-026-02064-3/figures/2
 level: normal
 authors:
 - Aiqin Yang

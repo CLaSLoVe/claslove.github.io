@@ -1,5 +1,15 @@
 ---
 title: Every Author as Every Author
+feature_image: images/research/every-author-as-every-author.webp
+feature_width: 1639
+feature_height: 2048
+feature_alt: >-
+  Three layouts show a highlighted first author, four names printed on top of one another,
+  and names scattered across the page.
+feature_caption: >-
+  Three ways to print a byline. The conventional layout highlights the first author. Earlier
+  work gives every name the same position. In the proposed “author gas,” each name is
+  sampled from the same distribution across the page.
 venue: Preprint
 level: low
 authors:

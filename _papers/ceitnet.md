@@ -7,6 +7,10 @@ feature_image: images/research/ceitnet.png
 feature_image_webp: images/research/ceitnet.webp
 feature_topic: AI for Science
 feature_alt: CEITNet architecture from crystal structures to equivariant tensor predictions
+feature_caption: >-
+  CEITNet builds a tensor for each atom’s local environment, combines the atomic
+  contributions, and applies crystal symmetry to predict the output tensor.
+feature_source_url: https://github.com/CLaSLoVe/ceitnet/blob/main/net.png
 feature_width: 1773
 feature_height: 615
 venue: ICML 2026

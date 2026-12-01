@@ -57,10 +57,19 @@
           <p>{{ page.abstract | escape }}</p>
           {% if page.feature_image %}
           <figure>
-            <picture>
-              {% if page.feature_image_webp %}<source type="image/webp" srcset="{{ page.feature_image_webp | relative_url }}">{% endif %}
-              <img src="{{ page.feature_image | relative_url }}" width="{{ page.feature_width }}" height="{{ page.feature_height }}" loading="lazy" decoding="async" alt="{{ page.feature_alt | escape }}">
-            </picture>
+            <a class="paper-figure-link" href="{{ page.feature_image | relative_url }}" aria-label="Open full-size image: {{ page.feature_alt | escape }}">
+              <picture>
+                {% if page.feature_image_webp %}<source type="image/webp" srcset="{{ page.feature_image_webp | relative_url }}">{% endif %}
+                <img src="{{ page.feature_image | relative_url }}" width="{{ page.feature_width }}" height="{{ page.feature_height }}" loading="lazy" decoding="async" alt="{{ page.feature_alt | escape }}">
+              </picture>
+            </a>
+            {% if page.feature_caption %}
+            <figcaption>
+              {{ page.feature_caption | escape }}
+              {% if page.feature_source_url %}<a href="{{ page.feature_source_url | escape }}">Figure source</a>{% endif %}
+              {% if page.feature_license_url %} · <a rel="license" href="{{ page.feature_license_url | escape }}">{{ page.feature_license | escape }}</a>{% endif %}
+            </figcaption>
+            {% endif %}
           </figure>
           {% endif %}
         </section>

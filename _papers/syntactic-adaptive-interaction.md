@@ -43,5 +43,12 @@ issn: 1868-5137
 firstpage: '16933'
 lastpage: '16948'
 reading_url: https://link.springer.com/article/10.1007/s12652-023-04708-4
+feature_image: images/research/syntactic-adaptive-interaction.webp
+feature_width: 1532
+feature_height: 1103
+feature_alt: >-
+  A time sequence shows how the perception stack stores the last observed value for each area of interest and compares it with the current value.
+feature_caption: >-
+  Figure 5. The perception stack estimates what the pilot last saw in each display area. Comparing those values with the current readings identifies a possible gap in perception.
 topic: HCI
 ---
