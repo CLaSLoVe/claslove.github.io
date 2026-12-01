@@ -3,4 +3,4 @@
 {%- assign year = paper.publication_date | append: '' | slice: 0, 4 -%}
 {{- name | escape -}}
 {%- if paper.venue and paper.venue != name %} ({{ paper.venue | escape }}){% endif -%}
-{%- if include.with_year and year != '' %} · {{ year }}{% endif -%}
+{%- if include.with_year and year != '' %}, {{ year }}{% endif -%}
