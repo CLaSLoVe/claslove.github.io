@@ -56,21 +56,27 @@
           <h2 id="abstract">Abstract</h2>
           <p>{{ page.abstract | escape }}</p>
           {% if page.feature_image %}
+          {% assign figures = '' | split: ',' | push: page %}
+          {% if page.additional_figures %}{% assign figures = figures | concat: page.additional_figures %}{% endif %}
+          {% for figure in figures %}
+          {% assign source_url = figure.feature_source_url | default: page.feature_source_url %}
+          {% assign license_url = figure.feature_license_url | default: page.feature_license_url %}
           <figure>
-            <a class="paper-figure-link" href="{{ page.feature_image | relative_url }}" aria-label="Open full-size image: {{ page.feature_alt | escape }}">
+            <a class="paper-figure-link" href="{{ figure.feature_image | relative_url }}" aria-label="Open full-size image: {{ figure.feature_alt | escape }}">
               <picture>
-                {% if page.feature_image_webp %}<source type="image/webp" srcset="{{ page.feature_image_webp | relative_url }}">{% endif %}
-                <img src="{{ page.feature_image | relative_url }}" width="{{ page.feature_width }}" height="{{ page.feature_height }}" loading="lazy" decoding="async" alt="{{ page.feature_alt | escape }}">
+                {% if figure.feature_image_webp %}<source type="image/webp" srcset="{{ figure.feature_image_webp | relative_url }}">{% endif %}
+                <img src="{{ figure.feature_image | relative_url }}" width="{{ figure.feature_width }}" height="{{ figure.feature_height }}" loading="lazy" decoding="async" alt="{{ figure.feature_alt | escape }}">
               </picture>
             </a>
-            {% if page.feature_caption %}
+            {% if figure.feature_caption %}
             <figcaption>
-              {{ page.feature_caption | escape }}
-              {% if page.feature_source_url %}<a href="{{ page.feature_source_url | escape }}">Figure source</a>{% endif %}
-              {% if page.feature_license_url %} · <a rel="license" href="{{ page.feature_license_url | escape }}">{{ page.feature_license | escape }}</a>{% endif %}
+              {{ figure.feature_caption | escape }}
+              {% if source_url %}<a href="{{ source_url | escape }}">Figure source</a>{% endif %}
+              {% if license_url %} · <a rel="license" href="{{ license_url | escape }}">{{ figure.feature_license | default: page.feature_license | escape }}</a>{% endif %}
             </figcaption>
             {% endif %}
           </figure>
+          {% endfor %}
           {% endif %}
         </section>
         <aside aria-label="Publication details">
