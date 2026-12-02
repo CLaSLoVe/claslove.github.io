@@ -1,8 +1,9 @@
 about:
   paragraphs:
     - >-
-      <span class="intro-sentence">My research in <strong>Human-Computer Interaction (HCI)</strong> centers on attention-aware algorithms and adaptive interfaces for complex decision-making.</span>
-      <span class="intro-sentence">Building on this foundation in computational modeling, I also develop structure-aware models and agents in <strong>AI for Science</strong> to support human-in-the-loop scientific discovery in molecular modeling and electronic olfaction.</span>
+      My research in <strong>Human-Computer Interaction (HCI)</strong> centers on attention-aware algorithms and adaptive interfaces for complex decision-making.
+      In <strong>AI for Science</strong>, I work on molecular modeling and electronic olfaction.
+      I develop structure-aware models and agents to support human-in-the-loop scientific discovery in both areas.
     - >-
       Outside research, I compose music, work out, and play lead guitar in the metal band
       <a class='band-name' href='https://tokamak-disruption.netlify.app/' target='_blank' rel='noopener noreferrer'>Tokamak Disruption<span class='link-mark' aria-hidden='true'>↗</span></a>.
