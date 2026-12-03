@@ -1,0 +1,13 @@
+{%- if include.paper.glyph_halves -%}
+  {%- assign letters = include.paper.title | split: '' -%}
+  {%- for letter in letters -%}
+    {%- assign donor = include.paper.glyph_halves[letter] -%}
+    {%- if donor -%}
+      <span class="spliced-glyph" data-right="{{ donor | escape }}">{{ letter | escape }}</span>
+    {%- else -%}
+      {{- letter | escape -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {{- include.paper.title | escape -}}
+{%- endif -%}

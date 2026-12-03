@@ -1,5 +1,15 @@
 ---
 title: 'AI Glyph: Seeding Doubt in Unintended Screen Photos with Generation-Like Text Artifacts'
+# Right halves from the extension's Latin glyph pairs.
+glyph_halves:
+  p: d
+  b: q
+  S: B
+  a: n
+  A: R
+  h: q
+  n: s
+  o: e
 feature_image: images/research/ai-glyph-fig1.webp
 gallery_label: Figure 1. A three-panel comic
 feature_width: 2172

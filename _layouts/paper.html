@@ -25,6 +25,7 @@
   <script defer src="{{ '/assets/js/paper-navigation.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/paper-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.glyph_halves %}{% include ai-glyph-style.html %}{% endif %}
 </head>
 <body>
   <div class="sheet{% if page.background_authors %} sheet--author-gas{% endif %}">
@@ -37,7 +38,7 @@
       {% if page.background_authors %}{% include paper-author-gas.html authors=page.authors %}{% endif %}
       <header class="paper-header">
         <p class="imprint">{% include paper-venue.html paper=page with_year=true %}</p>
-        <h1 class="paper-heading">{{ page.title | escape }}</h1>
+        <h1 class="paper-heading"{% if page.glyph_halves %} aria-label="{{ page.title | escape }}"{% endif %}>{% include paper-title.html paper=page %}</h1>
         {% if page.background_authors %}
         <p class="authors author-gas-note">{% include paper-authors.html paper=page %}</p>
         {% assign author_sample_size = page.authors.size | at_least: 2 %}

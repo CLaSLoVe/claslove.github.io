@@ -1787,6 +1787,7 @@
       }
     </style>
     <link rel="stylesheet" href="{{ '/assets/css/paper-navigation.css' | relative_url }}">
+    {% include ai-glyph-style.html %}
     <link id="reader-style" rel="stylesheet" media="not all" href="{{ '/assets/css/paper.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
 
@@ -2035,7 +2036,7 @@
                   <div data-order="{{ pub.order }}" data-level="{{ level }}" data-topic="{{ pub.topic | escape }}" class="pub-card{% if pub.background_authors %} pub-card--gas{% endif %}"{% if pub.background_authors %} data-gas-authors="{{ pub.authors | join: '|' }}"{% endif %}>
                     <div class="pub-header" onclick="togglePub(this)">
                       <div class="pub-info">
-                        <div class="pub-title"><a href="{{ pub.url | relative_url }}" onclick="event.stopPropagation()">{{ pub.title | escape }}</a></div>
+                        <div class="pub-title"><a href="{{ pub.url | relative_url }}"{% if pub.glyph_halves %} aria-label="{{ pub.title | escape }}"{% endif %} onclick="event.stopPropagation()">{% include paper-title.html paper=pub %}</a></div>
                         <div class="pub-authors">{% include paper-authors.html paper=pub %}</div>
                         <div class="pub-meta">
                           <span class="pub-venue">{% include paper-venue.html paper=pub with_year=true %}</span>

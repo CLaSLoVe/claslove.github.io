@@ -1,0 +1,23 @@
+<style>
+  @supports (background-clip: text) and (content: attr(data-right) / "") {
+    @media (forced-colors: none) {
+      .spliced-glyph {
+        position: relative;
+        background-image: linear-gradient(to right, currentColor 50%, transparent 50%);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .spliced-glyph::after {
+        content: attr(data-right) / "";
+        position: absolute;
+        inset-inline: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        clip-path: inset(-25% -15% -25% 50%);
+        -webkit-text-fill-color: currentColor;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
+  }
+</style>
